@@ -71,8 +71,11 @@
       const query = input.value.trim().toLowerCase();
       groups.forEach((group) => {
         let visible = 0;
+        const summary = $('.dside-group-t', group);
+        const groupHit =
+          !query || (summary && summary.textContent.toLowerCase().includes(query));
         $$('.dside-link', group).forEach((link) => {
-          const hit = !query || link.textContent.toLowerCase().includes(query);
+          const hit = !query || groupHit || link.textContent.toLowerCase().includes(query);
           link.hidden = !hit;
           if (hit) visible++;
         });

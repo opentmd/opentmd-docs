@@ -15,6 +15,8 @@ CLI 的版本变更不在此文件记录，请查看
   GitHub alert 提示框样式，以及 `contributing/design-system.md` 视觉规范。
 - 文档首页改为任务导向布局：Hero、三步开始、按目标浏览、分组卡片与社区入口；
   README 继续作为 GitHub 仓库入口。
+- 导航体验：侧边栏分组可折叠、当前组自动展开、支持文档筛选；移动端增加
+  本页目录与回到顶部按钮。
 - 文档质量工具链：markdownlint、根目录 `npm run lint` / `check` 脚本与
   EditorConfig；构建产物的本地链接校验 `npm run lint:site`。
 - 开源协作文件：贡献指南、行为准则、安全政策、支持说明、Issue 与 PR 模板。

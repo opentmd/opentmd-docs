@@ -40,6 +40,8 @@ Node.js **18+**。`OPENTMD_SRC_ROOT=/path/to/opentmd` 可让 `fetch-install.sh`
   更新时间、阅读时长、标题锚点、代码复制按钮、表格横向滚动
 - 搜索：`⌘K` / `Ctrl+K` / `/` 打开；标题、分组、正文与标题锚点加权；
   结果摘要高亮；↑↓/Enter/Esc 键盘操作
+- 导航：分组可折叠、当前组自动展开、侧边栏筛选；移动端抽屉与本页目录
+- 阅读辅助：回到顶部按钮、代码复制、表格横向滚动
 - 主题：跟随系统 / 浅色 / 深色三态切换，`localStorage` 记忆，首屏无闪烁
 - 设计系统：`assets/docs.css` 中的颜色、字体、间距与布局令牌；规范见
   [视觉设计规范](../contributing/design-system.md)
