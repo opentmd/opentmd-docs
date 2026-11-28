@@ -22,9 +22,11 @@ Node.js **18+**。`OPENTMD_CLI_ROOT=/path/to/opentmd` 可让 `fetch-install.sh`
 | 文件 | 说明 |
 |---|---|
 | `dist/index.html` | 产品落地页（hero / 能力 / 快速开始 / 前端 / 页脚） |
-| `dist/zh/*.html` | 文档页面（38 篇，按 `nav.json` 生成） |
+| `dist/zh/*.html` | 文档页面（按 `nav.json` 生成） |
 | `dist/assets/` | CSS / JS / favicon / social card |
 | `dist/search-index.zh.json` | 客户端搜索索引（标题、分组、正文、标题锚点） |
+| `dist/llms.txt` | 面向大模型的文档索引（[llms.txt](https://llmstxt.org) 约定） |
+| `dist/llms-full.txt` | 全部文档正文合并版，供长上下文模型一次性读取 |
 | `dist/sitemap.xml` | 全站 sitemap（含 lastmod） |
 | `dist/robots.txt` | 允许抓取并指向 sitemap |
 | `dist/404.html` | 品牌化 404 |
@@ -42,11 +44,12 @@ Node.js **18+**。`OPENTMD_CLI_ROOT=/path/to/opentmd` 可让 `fetch-install.sh`
 - 可访问性：skip link、`aria-*`、可见焦点、移动端目录抽屉与遮罩、
   `prefers-reduced-motion`、打印样式
 - SEO：canonical、OG/Twitter card、JSON-LD、sitemap、robots、social card
+- LLM 友好：构建时生成 `llms.txt` 与 `llms-full.txt`
 - 安全：CSP meta、`rel="noopener noreferrer"`、无第三方脚本
 
 ## 目录
 
-```
+```text
 site/
 ├── nav.json          # 站点元数据 + 导航/源文件映射
 ├── build.mjs         # Markdown → HTML / sitemap / search index

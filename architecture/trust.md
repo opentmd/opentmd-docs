@@ -6,7 +6,7 @@
 
 ## 状态存储
 
-```
+```text
 ~/.opentmd/trusted-workspaces.json
 ```
 
@@ -33,7 +33,7 @@
 
 ## 与权限的关系
 
-```
+```text
 检测到工作区
   → trust：是否允许 Agent 在这个目录运行
   → permission：每个工具调用是否 AutoApprove / RequireApproval

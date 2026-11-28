@@ -29,7 +29,7 @@ go tool cover -html=coverage.out
 
 所有测试实体（`*_test.go` 与 `testdata/`）集中在 `tests/`，按源码相对路径镜像，例如：
 
-```
+```text
 tests/internal/agent/budget_test.go
 tests/internal/tui/screen_test.go
 tests/internal/daemon/testdata/chat_sse.golden

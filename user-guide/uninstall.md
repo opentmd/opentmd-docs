@@ -54,7 +54,7 @@ npm uninstall -g @opentmd/cli
 npm 卸载仅移除 CLI 二进制与 Node shim，**不会**删除 `~/.opentmd/` 配置目录。如需清除配置，请额外运行卸载脚本：
 
 ```bash
-curl -fsSL .../uninstall.sh | bash -s -- --purge --yes
+curl -fsSL https://raw.githubusercontent.com/opentmd/opentmd-cli/master/scripts/uninstall.sh | bash -s -- --purge --yes
 ```
 
 ## 手动卸载

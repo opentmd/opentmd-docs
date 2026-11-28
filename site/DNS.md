@@ -61,10 +61,10 @@ curl -I https://www.opentmd.com/
 
 浏览器访问：
 
-- https://www.opentmd.com/ — 产品落地页
-- https://www.opentmd.com/zh/index.html — 文档首页
-- https://www.opentmd.com/sitemap.xml — sitemap
-- https://www.opentmd.com/404.html — 404（GitHub Pages 自动使用）
+- <https://www.opentmd.com/> — 产品落地页
+- <https://www.opentmd.com/zh/index.html> — 文档首页
+- <https://www.opentmd.com/sitemap.xml> — sitemap
+- <https://www.opentmd.com/404.html> — 404（GitHub Pages 自动使用）
 
 ## 4. 本地预览
 

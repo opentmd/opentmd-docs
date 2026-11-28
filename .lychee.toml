@@ -1,0 +1,15 @@
+# External link checking for documentation.
+# Local links are still validated offline by scripts/check-docs-links.sh.
+
+max_concurrency = 8
+max_retries = 2
+retry_wait_time = 2
+timeout = 20
+
+# Some registries and CDNs answer automated clients with 403/429.
+accept = [200, 201, 202, 204, 206, 301, 302, 303, 307, 308, 403, 429]
+
+exclude = [
+  "^https?://localhost",
+  "^https?://127\\.0\\.0\\.1",
+]

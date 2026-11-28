@@ -1,0 +1,22 @@
+{
+  "name": "@opentmd/docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "OpenTMD documentation source, style checks and static site",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "lint": "npm run lint:md && npm run lint:links",
+    "lint:md": "markdownlint-cli2",
+    "lint:links": "bash scripts/check-docs-links.sh",
+    "lint:site": "node scripts/check-site-links.mjs",
+    "build": "npm --prefix site run build",
+    "serve": "npm --prefix site run serve",
+    "check": "npm run lint && npm run build && npm run lint:site"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "0.17.0"
+  }
+}

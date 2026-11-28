@@ -1,0 +1,45 @@
+name: 文档需求
+description: 建议新增、重写或重组文档
+title: "[docs] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请说明目标读者与使用场景，这有助于我们判断文档应放在哪里、写到什么深度。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 文档区域
+      options:
+        - 用户指南（安装 / 卸载 / 使用 / 命令 / 配置）
+        - 架构设计
+        - 开发指南
+        - 文档首页 / 导航
+        - 站点功能
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 谁在什么情况下需要这篇文档？他们想完成什么任务？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议内容
+      description: 建议的标题、提纲、示例或参考文档。
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考资料（可选）
+      description: 相关源码、Issue、外部文档或截图。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索现有 Issue 与文档，确认没有重复。
+          required: true

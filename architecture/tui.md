@@ -16,7 +16,7 @@ TUI 位于 `internal/tui/`，基于 [Bubble Tea](https://github.com/charmbracele
 
 ## 界面结构
 
-```
+```text
 ┌─────────────────────────────────────────────────────┐
 │   ___  ____  _____  _   _    _____ __  __ ____      │  ← ASCII 艺术 Logo
 │  / _ \|  _ \| ____|| \ | |  |_   _||  \/  ||  _ \  │     (终端宽度≥50列时显示)
@@ -38,7 +38,7 @@ TUI 位于 `internal/tui/`，基于 [Bubble Tea](https://github.com/charmbracele
 
 启用 `--dangerously-skip-permissions` 时，状态栏左侧显示红色徽章：
 
-```
+```text
  ⚠ BYPASS  deepseek/...  · ~/my-project          ⠋ 流式输出
 ```
 
@@ -115,7 +115,7 @@ TUI 内部通过 `tea.Msg` 传递异步事件：
 
 进入 TUI 且无消息时，欢迎屏居中显示 "OPEN TMD" ASCII 艺术 Logo（使用 figlet standard 字体风格，纯 ASCII 字符），在所有平台均可渲染：
 
-```
+```text
   ___  ____  _____  _   _    _____ __  __ ____
  / _ \|  _ \| ____|| \ | |  |_   _||  \/  ||  _ \
 | | | || |_) |  _|  |  \| |    | | | |\/| || | | |
@@ -139,8 +139,8 @@ type termSymbols struct {
 
 | 场景 | 符号示例 |
 |------|---------|
-| Unicode 终端（Linux/macOS/Windows Terminal） | `❯ ` `∙ ` `◆ ` `⠋⠙⠹…` |
-| ASCII 终端（Windows CMD.exe 经典模式等） | `> ` `* ` `* ` `\|/-\` |
+| Unicode 终端（Linux/macOS/Windows Terminal） | `❯` `∙` `◆` `⠋⠙⠹…`（前三个符号后带一个空格） |
+| ASCII 终端（Windows CMD.exe 经典模式等） | `>` `*` `*` `\|/-\`（前三个符号后带一个空格） |
 
 `asciiMode()` 判断逻辑：
 
@@ -172,7 +172,7 @@ TUI **默认选择模式**（不捕获鼠标），可直接右键 / 拖拽选中
 | `Ctrl+Y` | 复制最近 AI 回复到系统剪贴板 |
 | `/copy` | 同 `Ctrl+Y` |
 | `/copy all` | 复制整个会话 |
-| `F2` / `/mouse on|off` | 滚轮模式 ↔ 选择模式（默认 off） |
+| `F2` / `/mouse on\|off` | 滚轮模式 ↔ 选择模式（默认 off） |
 | `/copy output` | 复制最近一次 shell/工具输出 |
 | `Shift+拖拽` | 滚轮模式下部分终端可原生选中 |
 | `OPENTMD_NO_ALT_SCREEN=1` | 禁用备用屏幕，可使用终端滚动缓冲区选中 |
@@ -203,7 +203,7 @@ TUI **默认选择模式**（不捕获鼠标），可直接右键 / 拖拽选中
 
 ## 状态栏
 
-```
+```text
 [⚠ BYPASS]  provider/model · ~/workdir · 1.2k tok   [⠋ 流式输出 | End 回到底部 | Ctrl+Y 复制]
 ```
 
@@ -249,7 +249,7 @@ func Run(ag *agent.Agent, trustOpts trust.Options) error {
 
 ### `ask_user` 链路
 
-```
+```text
 tool.Options.OnAsk → Model.resolveAsk (ask.go)
   → m.program.Send(askMsg{…}) → Update 打开 modalAsk
   → 用户回答 → answerAsk → m.askCh（缓冲 1）

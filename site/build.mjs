@@ -482,8 +482,142 @@ async function buildRobotsSitemap(entries) {
   );
 }
 
+function llmsPageUrl(item) {
+  return `${SITE_URL}/zh/${item.slug}.html`;
+}
+
+function stripInlineMarkdown(text) {
+  return text
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    // Strip emphasis but keep underscores: they are common in env var names.
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** First genuine prose paragraph, skipping headings, tables, lists and code. */
+function mdSummary(md) {
+  const lines = md.split('\n');
+  let inFence = false;
+  let buffer = [];
+  const flush = () => {
+    const text = stripInlineMarkdown(buffer.join(' '));
+    buffer = [];
+    return text.length >= 20 ? text : '';
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^(```|~~~)/.test(trimmed)) {
+      inFence = !inFence;
+      buffer = [];
+      continue;
+    }
+    if (inFence) continue;
+    if (!trimmed) {
+      const text = flush();
+      if (text) return text;
+      continue;
+    }
+    if (/^(#{1,6}\s|>|\||[-*+]\s|\d+\.\s|!\[|\[[^\]]+\]:|<)/.test(trimmed)) {
+      buffer = [];
+      continue;
+    }
+    buffer.push(trimmed);
+  }
+  return flush();
+}
+
+function truncateSummary(text, max = 120) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const end = Math.max(cut.lastIndexOf('。'), cut.lastIndexOf('；'), cut.lastIndexOf('！'));
+  if (end >= 40) return cut.slice(0, end + 1);
+  return `${cut.slice(0, max - 1).trim()}…`;
+}
+
+function llmsExcerpt(entry) {
+  if (entry.item.description) return entry.item.description.trim();
+  return truncateSummary(mdSummary(entry.md)).replace(/[:：,，;；]\s*$/, '…');
+}
+
+/**
+ * llms.txt (https://llmstxt.org): a compact, link-first index for LLMs.
+ */
+async function buildLlmsTxt(entries) {
+  const lines = [
+    `# ${SITE_NAME}`,
+    '',
+    `> ${SITE_DESC}`,
+    '',
+    'OpenTMD 文档中心：安装与配置、TUI / Headless / Daemon / WebUI、Provider、工具、' +
+      '会话、安全边界与架构设计。',
+    '',
+    `- 在线文档：${SITE_URL}/zh/index.html`,
+    `- 源码仓库：${REPO_URL}`,
+    `- 文档仓库：${DOCS_REPO_URL}`,
+    '- 许可：MIT',
+    '',
+  ];
+
+  for (const group of nav.groups) {
+    lines.push(`## ${group.title}`, '');
+    for (const entry of entries.filter((e) => e.item.groupId === group.id)) {
+      const excerpt = llmsExcerpt(entry);
+      lines.push(
+        `- [${entry.item.title}](${llmsPageUrl(entry.item)})${excerpt ? `: ${excerpt}` : ''}`,
+      );
+    }
+    lines.push('');
+  }
+
+  lines.push(
+    '## 可选',
+    '',
+    `- [完整文档](${SITE_URL}/llms-full.txt): 所有页面正文合并为单个 Markdown 文件`,
+    `- [站点地图](${SITE_URL}/sitemap.xml)`,
+    `- [搜索索引](${SITE_URL}/search-index.zh.json)`,
+    '',
+  );
+
+  await writeText('llms.txt', lines.join('\n'));
+}
+
+/**
+ * llms-full.txt: the whole documentation set in one Markdown file for models
+ * that can ingest a long context in a single request.
+ */
+async function buildLlmsFull(entries) {
+  const parts = [
+    `# ${SITE_NAME} 文档（完整版）`,
+    '',
+    `> ${SITE_DESC}`,
+    '',
+    `本文件汇总 ${SITE_URL}/llms.txt 列出的全部页面。每个页面以分隔线开始，` +
+      `正文保留源 Markdown，链接为相对路径（相对于 ${SITE_URL}/zh/ 或源文件位置）。`,
+    '',
+  ];
+
+  for (const entry of entries) {
+    parts.push(
+      '---',
+      '',
+      entry.md.trim(),
+      '',
+      `<!-- 来源：${llmsPageUrl(entry.item)}${entry.updated ? ` · 更新于 ${entry.updated}` : ''} -->`,
+      '',
+    );
+  }
+
+  await writeText('llms-full.txt', parts.join('\n'));
+}
+
 const searchIndex = [];
 const sitemapEntries = [];
+const llmsEntries = [];
 const zhOut = path.join(DIST, 'zh');
 
 await fs.rm(DIST, { recursive: true, force: true });
@@ -531,6 +665,7 @@ for (const item of ITEMS) {
     headings: headings.map((h) => h.text),
     body: text.slice(0, 1600),
   });
+  llmsEntries.push({ item, md, text, updated });
   sitemapEntries.push({ slug: item.slug, updated });
   console.log(`  ✓ zh/${item.slug}.html ← ${item.src}`);
 }
@@ -550,5 +685,7 @@ await fs.writeFile(
   JSON.stringify({ pages: searchIndex }, null, 0),
 );
 await buildRobotsSitemap(sitemapEntries);
+await buildLlmsTxt(llmsEntries);
+await buildLlmsFull(llmsEntries);
 
-console.log(`\nBuilt ${searchIndex.length} pages + landing → ${DIST}`);
+console.log(`\nBuilt ${searchIndex.length} pages + landing + llms.txt → ${DIST}`);

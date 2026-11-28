@@ -68,7 +68,7 @@ ls -lh dist/
 ### 4. 验证 curl 安装
 
 ```bash
-curl -fsSL .../install.sh | bash -s -- --version v0.1.0
+curl -fsSL https://www.opentmd.com/install.sh | bash -s -- --version v0.1.0
 opentmd --version
 ```
 
@@ -120,7 +120,8 @@ curl -fsSL https://raw.githubusercontent.com/opentmd/opentmd-cli/master/scripts/
 npm install -g @opentmd/cli
 
 # 源码
-git clone ... && ./scripts/install.sh
+git clone https://github.com/opentmd/opentmd-cli.git
+cd opentmd-cli && ./scripts/install.sh
 ```
 
 ## 版本号约定

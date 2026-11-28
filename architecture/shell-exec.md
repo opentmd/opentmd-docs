@@ -46,7 +46,7 @@ func Run(ctx context.Context, command string, workDir string,
 
 将 `Result` 格式化为可读字符串：
 
-```
+```text
 exit_code: 0
 stdout:
 <输出内容>

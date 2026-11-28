@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞
+    url: https://github.com/opentmd/opentmd-cli/security/advisories/new
+    about: 请勿在公开 Issue 中报告安全问题，使用 GitHub 私密漏洞报告。
+  - name: CLI 产品问题
+    url: https://github.com/opentmd/opentmd-cli/issues
+    about: 安装、命令行为、模型与 Provider 等问题请在 opentmd-cli 仓库反馈。
+  - name: 在线文档
+    url: https://www.opentmd.com
+    about: 查阅安装、使用、命令与配置文档。

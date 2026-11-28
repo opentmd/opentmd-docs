@@ -70,8 +70,6 @@ curl http://localhost:13456/health
 
 详情见 [Docker 部署文档](https://github.com/opentmd/opentmd-cli/blob/master/docker/README.md)（源码仓库）。
 
-
-
 ## 线格式契约
 
 `POST /chat` 的事件顺序与字段由 `tests/internal/daemon/testdata/*.golden` 固定：

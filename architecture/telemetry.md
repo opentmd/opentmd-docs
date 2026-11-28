@@ -29,7 +29,7 @@
 
 ## 队列
 
-```
+```text
 ~/.opentmd/telemetry/queue/<date>-<pid>.ndjson
 ```
 

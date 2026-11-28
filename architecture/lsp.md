@@ -17,8 +17,7 @@
 
 | 工具 | 说明 |
 |------|------|
-| `diagnostics` | 获取当前文件/全部文件的 LSP 诊断结果 |
-| 可选参数 `path` 指定文件，`severity` 过滤（error/warning/all） |
+| `diagnostics` | 获取当前文件/全部文件的 LSP 诊断结果（可选参数 `path` 指定文件，`severity` 过滤 error/warning/all） |
 
 ## TUI 命令
 

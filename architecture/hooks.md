@@ -28,6 +28,7 @@
 ```
 
 加载路径：
+
 - `~/.opentmd/hooks.json` — 全局
 - `<project>/.hooks.json` / `<project>/.opentmd/hooks.json` — 项目级
 

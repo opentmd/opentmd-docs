@@ -5,7 +5,18 @@
 **在线文档**: [www.opentmd.com](https://www.opentmd.com) · [opentmd.com](https://opentmd.com)
 
 本仓库是 OpenTMD 的**对外文档源**（用户手册、架构、开发指南与文档站点）。
-本地构建站点：`cd site && npm ci && npm run build && npm run serve`
+
+[贡献指南](CONTRIBUTING.md) · [文档风格指南](development/style-guide.md) ·
+[行为准则](CODE_OF_CONDUCT.md) · [安全政策](SECURITY.md) ·
+[获取帮助](SUPPORT.md) · [更新日志](CHANGELOG.md) · [MIT License](LICENSE)
+
+本地校验与预览：
+
+```bash
+npm ci && npm --prefix site ci   # 安装 lint 与站点构建依赖
+npm run check                    # markdownlint + 链接检查 + 站点构建
+npm run serve                    # http://localhost:4173
+```
 
 域名与 DNS 配置见 [site/DNS.md](site/DNS.md)。
 
@@ -19,6 +30,7 @@
 | CLI 参考 | [命令参考](user-guide/commands.md) |
 | 配置 | [配置指南](user-guide/configuration.md) |
 | 构建发布 | [构建指南](development/build.md) · [版本管理](development/versioning.md) · [脚本参考](development/scripts.md) · [发布指南](development/release.md) |
+| 贡献文档 | [贡献指南](CONTRIBUTING.md) · [文档风格指南](development/style-guide.md) |
 
 ## 用户指南
 
@@ -73,27 +85,50 @@
 | [版本管理](development/versioning.md) | SemVer / CHANGELOG / 通道 / release.sh |
 | [发布指南](development/release.md) | GitHub Release + npm |
 | [测试指南](development/testing.md) | 测试方法 |
+| [文档风格指南](development/style-guide.md) | 写作规范、术语表、示例与审阅清单 |
 | [文档站点][site-readme] | 本站点构建与部署维护 |
 | [npm 包][npm-readme] | `@opentmd/cli` 发布说明（源码仓库） |
 | [项目指令][opentmd-md] | 技术栈、目录结构、规范（`OPENTMD.md`，源码仓库） |
 
-## 源码仓库
+## 源码仓库与社区
 
 | 文档 | 说明 |
 |------|------|
-| [opentmd-cli][cli-repo] | 代码、Issue、Release |
-| [CONTRIBUTING][contributing] | 开发、测试、PR 约定 |
-| [SECURITY][security] | 漏洞私密报告与安全边界 |
-| [CHANGELOG][changelog] | 版本变更记录 |
+| [opentmd-cli][cli-repo] | 代码、Issue、Release（CLI 版本变更见其 CHANGELOG） |
+| [CONTRIBUTING](CONTRIBUTING.md) | 文档贡献流程、提交规范与本地校验 |
+| [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) | 社区行为准则 |
+| [SECURITY](SECURITY.md) | 漏洞私密报告与安全边界 |
+| [SUPPORT](SUPPORT.md) | 获取帮助的渠道 |
+| [CHANGELOG](CHANGELOG.md) | 本仓库文档与站点变更记录 |
+
+## 质量与构建
+
+| 命令 | 说明 |
+|------|------|
+| `npm ci && npm --prefix site ci` | 安装 markdownlint 与站点构建依赖（Node.js ≥ 18） |
+| `npm run lint` | markdownlint + 相对链接与 `nav.json` 完整性检查 |
+| `npm run build` | 构建 `site/dist/`（页面、搜索索引、sitemap、`llms.txt`） |
+| `npm run lint:site` | 校验构建产物中的本地链接（需先 build） |
+| `npm run serve` | 本地预览 <http://localhost:4173> |
+| `npm run check` | lint + 构建 + 产物链接检查，提交前推荐 |
+
+CI 在 Pull Request 上运行 Markdown lint、链接检查与站点构建；外部链接由 lychee
+每周检查，依赖由 Dependabot 每周更新。
 
 ## 文档维护约定
 
 - 本仓库是唯一公开文档源；行为/命令/配置变更时同步更新 `README.md`、
   `user-guide/`、`architecture/`、`development/`。
 - 新增文档必须登记到本页与 `site/nav.json`；否则 `scripts/check-docs-links.sh` 失败。
-- 站点构建：`cd site && npm ci && npm run build`；部署由 `.github/workflows/pages.yml` 完成。
+- 写作遵循 [文档风格指南](development/style-guide.md)；提交前运行 `npm run check`。
+- 站点构建：`npm run build`；部署由 `.github/workflows/pages.yml` 完成。
+- `site/dist/llms.txt` 与 `llms-full.txt` 由构建自动生成，请勿手动编辑。
 - 代码仓库 `opentmd-cli` 只保留内部资料（PRD、任务、联调笔记、参考实现解读）。
 - 文档中的 `file:line` 只写稳定位置；代码改动后更新或删除，不留错误行号。
+
+## 许可证
+
+[MIT License](LICENSE) © OpenTMD contributors
 
 [docker-readme]: https://github.com/opentmd/opentmd-cli/blob/master/docker/README.md
 [site-readme]: site/README.md
@@ -101,6 +136,3 @@
 [opentmd-md]: https://github.com/opentmd/opentmd-cli/blob/master/OPENTMD.md
 [project-readme]: https://github.com/opentmd/opentmd-cli/blob/master/README.md
 [cli-repo]: https://github.com/opentmd/opentmd-cli
-[contributing]: https://github.com/opentmd/opentmd-cli/blob/master/CONTRIBUTING.md
-[security]: https://github.com/opentmd/opentmd-cli/blob/master/SECURITY.md
-[changelog]: https://github.com/opentmd/opentmd-cli/blob/master/CHANGELOG.md
