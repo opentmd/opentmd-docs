@@ -21,6 +21,11 @@ OpenTMD 文档站点部署在 **GitHub Pages**，自定义域名：
 
 推送至 `main` 且文档或站点文件有变更时，workflow 自动构建并部署。
 
+> **排障**：如果 `https://www.opentmd.com/zh/index.html` 返回 404，而根域显示
+> Jekyll 主题页面（标题带 `opentmd-docs`），说明 Source 仍是
+> **Deploy from a branch**。切换到 **GitHub Actions** 后，重新运行
+> **Deploy Docs (GitHub Pages)** 工作流即可。
+
 ## 2. DNS 记录（域名注册商）
 
 在 `opentmd.com` 的 DNS 控制台添加：
