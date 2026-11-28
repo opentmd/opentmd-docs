@@ -244,26 +244,41 @@ function plainText(html) {
 function renderSidebar(activeSlug) {
   return nav.groups
     .map((g) => {
+      const activeGroup = g.items.some((item) => item.slug === activeSlug);
       const links = g.items
         .map((item) => {
           const active = item.slug === activeSlug;
           return `<a class="dside-link${active ? ' active' : ''}" href="./${item.slug}.html" data-slug="${item.slug}"${active ? ' aria-current="page"' : ''}>${escapeHtml(item.title)}</a>`;
         })
         .join('\n');
-      return `<div class="dside-group"><div class="dside-group-t">${escapeHtml(g.title)}</div>${links}</div>`;
+      return `<details class="dside-group"${activeGroup ? ' open data-active="true"' : ''}>
+  <summary class="dside-group-t"><span>${escapeHtml(g.title)}</span><span class="dside-count">${g.items.length}</span></summary>
+  ${links}
+</details>`;
     })
     .join('\n');
 }
 
-function renderToc(headings) {
-  if (!headings.length) return '';
-  const links = headings
+function renderTocLinks(headings) {
+  return headings
     .map(
       (h) =>
         `<a class="toc-link toc-l${h.depth}" href="#${escapeAttr(h.id)}">${escapeHtml(h.text)}</a>`,
     )
     .join('\n');
-  return `<div class="dtoc-title">本页目录</div>\n${links}`;
+}
+
+function renderToc(headings) {
+  if (!headings.length) return '';
+  return `<div class="dtoc-title">本页目录</div>\n${renderTocLinks(headings)}`;
+}
+
+function renderMobileToc(headings) {
+  if (!headings.length) return '';
+  return `<details class="mobile-toc">
+  <summary>本页目录</summary>
+  <nav aria-label="本页目录">${renderTocLinks(headings)}</nav>
+</details>`;
 }
 
 function renderPrevNext(item) {
@@ -388,6 +403,7 @@ function renderDocsHome() {
     <a class="home-btn primary" href="./quickstart.html">快速上手</a>
     <a class="home-btn" href="./installation.html">安装指南</a>
     <a class="home-btn" href="./commands.html">命令参考</a>
+    <a class="home-btn" href="#home-browse">全部文档</a>
     <a class="home-btn" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
   <button class="home-search" type="button" data-open-search>
@@ -533,6 +549,10 @@ function renderPage({ item, body, headings, description, updated, readingMinutes
   <div class="sidebar-backdrop" id="sbBackdrop" hidden></div>
   <aside class="dside" id="dside" aria-label="文档导航">
     <div class="dside-top"><span>文档</span><span class="dside-ver">v0.x</span></div>
+    <label class="dside-filter">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="navFilter" type="search" placeholder="筛选文档…" autocomplete="off" aria-label="筛选文档">
+    </label>
     <nav>${renderSidebar(item.slug)}</nav>
     <div class="dside-foot">
       <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -543,12 +563,14 @@ function renderPage({ item, body, headings, description, updated, readingMinutes
   <main class="dmain" id="doc-main">
     ${renderBreadcrumb(item)}
     ${meta}
+    ${renderMobileToc(headings)}
     <article class="prose-docs">${articleBody}</article>
     ${actions}
     ${prevNext}
   </main>
   ${toc ? `<aside class="dtoc" aria-label="本页目录">${toc}</aside>` : ''}
 </div>
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部" hidden>↑</button>
 <footer class="dfoot">
   <div class="dfoot-brand"><img src="../assets/favicon.svg" alt="" width="18" height="18"> ${SITE_NAME}</div>
   <div class="dfoot-links">

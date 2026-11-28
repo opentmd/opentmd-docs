@@ -26,6 +26,8 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
+    initNavFilter();
+    initBackTop();
     initSearch();
     initCopyButtons();
     initTocHighlight();
@@ -58,6 +60,46 @@
     });
   }
 
+  // ------------------------------------------------------------ nav filter
+  function initNavFilter() {
+    const side = $('#dside');
+    const input = $('#navFilter');
+    if (!side || !input) return;
+    const groups = $$('.dside-group', side);
+
+    function apply() {
+      const query = input.value.trim().toLowerCase();
+      groups.forEach((group) => {
+        let visible = 0;
+        $$('.dside-link', group).forEach((link) => {
+          const hit = !query || link.textContent.toLowerCase().includes(query);
+          link.hidden = !hit;
+          if (hit) visible++;
+        });
+        group.hidden = visible === 0;
+        group.open = query ? visible > 0 : group.hasAttribute('data-active');
+      });
+    }
+
+    input.addEventListener('input', apply);
+  }
+
+  // --------------------------------------------------------------- back top
+  function initBackTop() {
+    const btn = $('#backTop');
+    if (!btn) return;
+    const update = () => {
+      btn.hidden = window.scrollY < 600;
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    btn.addEventListener('click', () => {
+      const reduce =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+
   // ----------------------------------------------------------------- copy
   function initCopyButtons() {
     $$('.copy-btn').forEach((btn) => {
@@ -79,6 +121,12 @@
 
   // ------------------------------------------------------------------ toc
   function initTocHighlight() {
+    $$('.mobile-toc a').forEach((a) => {
+      a.addEventListener('click', () => {
+        const details = a.closest('details');
+        if (details) details.open = false;
+      });
+    });
     const links = $$('.dtoc .toc-link');
     if (!links.length) return;
     const map = new Map();
