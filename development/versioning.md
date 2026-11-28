@@ -57,7 +57,7 @@ git push origin "v$(tr -d '[:space:]' < VERSION)"
 
 推送 `v*` tag 后，`.github/workflows/release.yml` 会：
 
-1. 校验 tag 与 `VERSION` 一致（`check-version.sh`）
+1. 跑自动化测试门禁（test / race / lint / vscode；含 tag↔`VERSION` 校验）
 2. 交叉编译并注入 `internal/version.*`
 3. 创建 GitHub Release + 发布 npm
 

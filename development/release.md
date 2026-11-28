@@ -4,9 +4,15 @@
 
 推送 `v*` tag 后，`.github/workflows/release.yml` 自动执行：
 
-1. 交叉编译 linux / darwin / windows（amd64/arm64，Windows 仅 amd64）
-2. 创建 GitHub Release 并上传资产
-3. 使用 Environment `Configure NPM` 中的 `NPM_TOKEN` 发布 npm 包
+1. **质量门禁**（与 `ci.yml` 对齐；任一失败则中止发布）
+   - `test`：Go 1.22 / 1.24 矩阵（`gofmt`、`go build`/`vet`、测试布局、
+     `VERSION`↔tag、文档链接、`go test`）
+   - `race`：`go test -race ./...`
+   - `lint`：`golangci-lint`
+   - `vscode`：扩展 `npm run compile`
+2. 交叉编译 linux / darwin / windows（amd64/arm64，Windows 仅 amd64）
+3. 创建 GitHub Release 并上传资产（含 provenance / `SHA256SUMS`）
+4. 使用 Environment `Configure NPM` 中的 `NPM_TOKEN` 发布 npm 包
 
 ```bash
 git tag v0.1.1

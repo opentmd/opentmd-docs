@@ -181,10 +181,14 @@ git diff -- '*testdata/*.golden'   # 确认变更是有意的
 
 | Job | 内容 |
 |-----|------|
-| `test` | Go 版本矩阵（1.22 / 1.23）：`go mod tidy` → `go build -v ./...` → `./scripts/check-test-layout.sh` → `go test -v -count=1 ./...` |
+| `test` | Go 版本矩阵（1.22 / 1.24）：`gofmt`、`go mod tidy`/`verify`、`go build`/`vet`、测试布局、版本门禁、文档链接、`go test` |
+| `race` | `go test -race ./...` |
 | `lint` | `golangci-lint` |
+| `vuln` | `govulncheck`（当前非阻断） |
+| `vscode` | 扩展 `npm run compile` |
 
-`release.yml` 负责打标签后的交叉编译与发布（见 [发布指南](release.md)），`pages.yml` 构建本文档站点。
+`release.yml` 在推送 `v*` tag 后**先跑与上表对齐的质量门禁**，通过后才交叉编译与发布
+（见 [发布指南](release.md)）。文档站点由文档仓库的 `pages.yml` 构建。
 
 > 合并前请保证本地 `go build ./... && go vet ./... && go test ./...` 全部通过，
 > 避免 CI 因 `go mod tidy` 产生 diff 或 lint 规则失败。
