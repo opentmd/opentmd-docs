@@ -284,6 +284,12 @@
           "description": "文档与代码贡献路径、评审标准与发布流程"
         },
         {
+          "slug": "design-system",
+          "title": "视觉设计规范",
+          "src": "contributing/design-system.md",
+          "description": "设计令牌、排版、组件与可访问性标准"
+        },
+        {
           "slug": "project-structure",
           "title": "项目结构",
           "src": "contributing/project-structure.md",

@@ -11,6 +11,8 @@ CLI 的版本变更不在此文件记录，请查看
 ### Added
 
 - 新增快速上手、升级、常用工作流、故障排查、FAQ、环境变量、术语表与贡献概览页面。
+- 专业设计系统：设计令牌、系统/浅色/深色三态主题、统一排版与布局、
+  GitHub alert 提示框样式，以及 `contributing/design-system.md` 视觉规范。
 - 文档质量工具链：markdownlint、根目录 `npm run lint` / `check` 脚本与
   EditorConfig；构建产物的本地链接校验 `npm run lint:site`。
 - 开源协作文件：贡献指南、行为准则、安全政策、支持说明、Issue 与 PR 模板。
@@ -25,6 +27,8 @@ CLI 的版本变更不在此文件记录，请查看
 - CLI 仓库与默认分支统一为 `opentmd/opentmd`、`main`；站点导航、README、CI 路径与
   源链接同步更新。
 - README 重写为文档入口页，增加按任务组织的导航、质量命令与社区入口。
+- 文档页与落地页统一主题系统：默认跟随系统，支持浅色/深色切换且无首屏闪烁；
+  重构代码块、表格、搜索、侧边栏与目录组件。
 - CI 增加 Markdown lint 任务，Pages 部署校验 `llms.txt` 产物。
 
 ### Fixed

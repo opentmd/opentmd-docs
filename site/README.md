@@ -40,7 +40,10 @@ Node.js **18+**。`OPENTMD_SRC_ROOT=/path/to/opentmd` 可让 `fetch-install.sh`
   更新时间、阅读时长、标题锚点、代码复制按钮、表格横向滚动
 - 搜索：`⌘K` / `Ctrl+K` / `/` 打开；标题、分组、正文与标题锚点加权；
   结果摘要高亮；↑↓/Enter/Esc 键盘操作
-- 主题：跟随系统并可手动切换，`localStorage` 记忆，首屏无闪烁
+- 主题：跟随系统 / 浅色 / 深色三态切换，`localStorage` 记忆，首屏无闪烁
+- 设计系统：`assets/docs.css` 中的颜色、字体、间距与布局令牌；规范见
+  [视觉设计规范](../contributing/design-system.md)
+- 提示框：支持 GitHub alert 语法（`> [!NOTE]` / `TIP` / `IMPORTANT` / `WARNING` / `CAUTION`）
 - 可访问性：skip link、`aria-*`、可见焦点、移动端目录抽屉与遮罩、
   `prefers-reduced-motion`、打印样式
 - SEO：canonical、OG/Twitter card、JSON-LD、sitemap、robots、social card
@@ -56,6 +59,7 @@ site/
 ├── landing.html      # 落地页模板（{{SITE_NAME}} 等占位）
 ├── assets/
 │   ├── docs.css / docs.js       # 文档页
+│   ├── theme.js                 # 系统 / 浅色 / 深色三态主题
 │   ├── landing.css / landing.js # 落地页
 │   ├── favicon.svg / favicon.png
 │   └── social-card.png          # 1200×630 OG 图

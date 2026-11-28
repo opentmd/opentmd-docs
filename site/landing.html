@@ -8,9 +8,9 @@
 <meta name="robots" content="index,follow">
 <meta name="author" content="{{SITE_NAME}} contributors">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f14">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8fb">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <link rel="canonical" href="{{SITE_URL}}/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
@@ -29,8 +29,8 @@
 <meta name="twitter:title" content="{{SITE_NAME}} — 开源终端 AI 编码助手">
 <meta name="twitter:description" content="{{DESCRIPTION}}">
 <meta name="twitter:image" content="{{SITE_URL}}/assets/social-card.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'">
-<script>(function(){try{if(localStorage.getItem('opentmd_theme')==='light')document.documentElement.classList.add('light')}catch(e){}})();</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'self'">
+<script src="/assets/theme.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"{{SITE_NAME}}","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","description":"{{DESCRIPTION}}","url":"{{SITE_URL}}/","downloadUrl":"{{REPO_URL}}/releases","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["{{REPO_URL}}","https://www.npmjs.com/package/@opentmd/cli"]}
 </script>
@@ -51,7 +51,7 @@
     <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </nav>
   <div class="lhdr-actions">
-    <button class="icon-btn" id="themeBtn" aria-label="切换主题">☾</button>
+    <button class="icon-btn" id="themeBtn" type="button" data-theme-toggle aria-label="切换主题"></button>
     <a class="btn btn-sm btn-ghost" href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">Star</a>
     <a class="btn btn-sm btn-primary" href="{{DOCS_URL}}">阅读文档</a>
   </div>
@@ -78,7 +78,7 @@
       </div>
       <div class="hero-terminal" aria-label="安装与运行示例">
         <div class="term-bar"><span class="t-dot red"></span><span class="t-dot yellow"></span><span class="t-dot green"></span><span class="term-title">~/project — opentmd</span></div>
-        <pre class="term-body"><code><span class="t-comment"># 安装（curl）</span>
+        <pre class="term-body" tabindex="0"><code><span class="t-comment"># 安装（curl）</span>
 curl -fsSL https://www.opentmd.com/install.sh | bash
 <span class="t-comment"># 或 npm</span>
 npm install -g @opentmd/cli
@@ -129,9 +129,9 @@ cd your-project && opentmd
       <p>只需要一个终端与一个模型 API Key。完整步骤见 <a href="{{DOCS_URL}}">文档</a>。</p>
     </div>
     <div class="steps">
-      <div class="step"><span class="step-n">01</span><h3>安装</h3><pre><code>curl -fsSL https://www.opentmd.com/install.sh | bash</code></pre><p>或 <code>npm install -g @opentmd/cli</code>；也可从源码 <code>./scripts/install.sh</code>。</p></div>
-      <div class="step"><span class="step-n">02</span><h3>配置模型</h3><pre><code>opentmd login</code></pre><p>交互式选择 Provider 并保存 API Key；也支持环境变量（如 <code>DEEPSEEK_API_KEY</code>），不会回写到配置。</p></div>
-      <div class="step"><span class="step-n">03</span><h3>开始编码</h3><pre><code>cd your-project && opentmd</code></pre><p>输入任务，Agent 自主读代码、改代码、跑测试并验证。CI 场景可用 <code>opentmd -p "任务"</code>。</p></div>
+      <div class="step"><span class="step-n">01</span><h3>安装</h3><pre tabindex="0"><code>curl -fsSL https://www.opentmd.com/install.sh | bash</code></pre><p>或 <code>npm install -g @opentmd/cli</code>；也可从源码 <code>./scripts/install.sh</code>。</p></div>
+      <div class="step"><span class="step-n">02</span><h3>配置模型</h3><pre tabindex="0"><code>opentmd login</code></pre><p>交互式选择 Provider 并保存 API Key；也支持环境变量（如 <code>DEEPSEEK_API_KEY</code>），不会回写到配置。</p></div>
+      <div class="step"><span class="step-n">03</span><h3>开始编码</h3><pre tabindex="0"><code>cd your-project && opentmd</code></pre><p>输入任务，Agent 自主读代码、改代码、跑测试并验证。CI 场景可用 <code>opentmd -p "任务"</code>。</p></div>
     </div>
   </section>
 

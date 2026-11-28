@@ -68,6 +68,7 @@ jobs:
           test -f dist/robots.txt
           test -f dist/404.html
           test -f dist/search-index.zh.json
+          test -f dist/assets/theme.js
           test -f dist/llms.txt
           test -f dist/llms-full.txt
           test -f dist/install.sh

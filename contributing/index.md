@@ -9,7 +9,7 @@
 |-------|------------|
 | 修正文档错误或过时内容 | [贡献指南](../CONTRIBUTING.md) → [文档风格指南](style-guide.md) |
 | 新增一篇使用指南 | [文档风格指南](style-guide.md) 的页面结构 |
-| 修改站点构建、样式或搜索 | [站点维护](../site/README.md) |
+| 修改站点构建、样式或搜索 | [视觉设计规范](design-system.md) · [站点维护](../site/README.md) |
 | 修改 CLI 代码或运行时 | [opentmd/opentmd](https://github.com/opentmd/opentmd) 的 CONTRIBUTING |
 | 报告安全漏洞 | [安全政策](../SECURITY.md)（私密报告） |
 | 参与构建、测试与发布 | [项目结构](project-structure.md) → [构建](build.md) → [测试](testing.md) |
@@ -56,6 +56,7 @@ npm run serve   # http://localhost:4173
 
 - [贡献指南](../CONTRIBUTING.md)
 - [文档风格指南](style-guide.md)
+- [视觉设计规范](design-system.md)
 - [项目结构](project-structure.md)
 - [构建指南](build.md)
 - [测试指南](testing.md)

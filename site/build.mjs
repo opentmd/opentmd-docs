@@ -160,8 +160,32 @@ function rewriteImage(src, pageSrc) {
   return `src="./${target.split(path.sep).join('/')}"`;
 }
 
+const CALLOUT_LABELS = {
+  NOTE: '注意',
+  TIP: '提示',
+  IMPORTANT: '重要',
+  WARNING: '警告',
+  CAUTION: '谨慎',
+};
+
+/** GitHub-style alerts: > [!NOTE] ... */
+function transformCallouts(html) {
+  return html.replace(
+    /<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:\s*<br\s*\/?>)?\s*([\s\S]*?)<\/p>([\s\S]*?)<\/blockquote>/g,
+    (m, type, first, rest) => {
+      const body = `${first.trim() ? `<p>${first.trim()}</p>` : ''}${rest}`;
+      return (
+        `<div class="callout callout-${type.toLowerCase()}" role="note">` +
+        `<p class="callout-title">${CALLOUT_LABELS[type]}</p>` +
+        `<div class="callout-body">${body}</div></div>`
+      );
+    },
+  );
+}
+
 function mdToHtml(md, pageSrc) {
   let html = marked.parse(md);
+  html = transformCallouts(html);
 
   html = html.replace(/href="([^"]*)"/g, (m, href) => {
     const out = rewriteLink(href, pageSrc);
@@ -184,10 +208,15 @@ function mdToHtml(md, pageSrc) {
 
   html = html.replace(
     /<pre><code(?: class="language-([^"]+)")?>([\s\S]*?)<\/code><\/pre>/g,
-    (m, lang, code) =>
-      `<div class="code-block" data-lang="${escapeAttr(lang || 'text')}">` +
-      `<button class="copy-btn" type="button" aria-label="复制代码">复制</button>` +
-      `<pre><code${lang ? ` class="language-${escapeAttr(lang)}"` : ''}>${code}</code></pre></div>`,
+    (m, lang, code) => {
+      const label = lang || 'text';
+      return (
+        `<div class="code-block" data-lang="${escapeAttr(label)}">` +
+        `<div class="code-block-head"><span class="code-lang">${escapeHtml(label)}</span>` +
+        `<button class="copy-btn" type="button" aria-label="复制代码">复制</button></div>` +
+        `<pre tabindex="0"><code${lang ? ` class="language-${escapeAttr(lang)}"` : ''}>${code}</code></pre></div>`
+      );
+    },
   );
 
   html = html.replace(/<table>[\s\S]*?<\/table>/g, (m) => `<div class="table-wrap">${m}</div>`);
@@ -302,13 +331,14 @@ function renderPage({ item, body, headings, description, updated, readingMinutes
 <meta name="robots" content="index,follow">
 <meta name="author" content="${SITE_NAME} contributors">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f14">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8fb">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/docs.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="${SITE_NAME}">
@@ -323,8 +353,7 @@ function renderPage({ item, body, headings, description, updated, readingMinutes
 <meta name="twitter:title" content="${escapeAttr(pageTitle)}">
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${SITE_URL}/assets/social-card.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'">
-<script>(function(){try{if(localStorage.getItem('opentmd_theme')==='light')document.documentElement.classList.add('light')}catch(e){}})();</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'self'">
 <script type="application/ld+json">${jsonLd({ title: pageTitle, description: decodeEntities(desc), canonical, updated })}</script>
 </head>
 <body data-page="${escapeAttr(item.slug)}">
@@ -336,10 +365,11 @@ function renderPage({ item, body, headings, description, updated, readingMinutes
     <span class="dhdr-badge">DOCS</span>
   </a>
   <div class="dhdr-right">
-    <button class="search-trigger" data-open-search aria-label="搜索文档">
+    <button class="search-trigger" type="button" data-open-search aria-label="搜索文档">
+      <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <span class="search-label">搜索文档…</span><span class="kbd">Ctrl K</span>
     </button>
-    <button class="icon-btn" id="themeBtn" aria-label="切换主题">☾</button>
+    <button class="icon-btn" id="themeBtn" type="button" data-theme-toggle aria-label="切换主题"></button>
     <a class="dhdr-link" href="../index.html" aria-label="项目首页">首页</a>
     <a class="dhdr-link" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     <button class="icon-btn sb-toggle" id="sbToggle" aria-label="打开目录" aria-controls="dside" aria-expanded="false">☰</button>
@@ -390,7 +420,7 @@ function renderPage({ item, body, headings, description, updated, readingMinutes
   <div class="search-modal-bg"></div>
   <div class="search-panel">
     <div class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜索文档标题、正文…" autocomplete="off" aria-label="搜索文档"></div>
-    <div id="searchResults" class="search-results" role="listbox" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" role="listbox" aria-label="搜索结果" aria-live="polite"></div>
     <div class="search-hint"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span></div>
   </div>
 </div>
@@ -439,8 +469,8 @@ async function build404() {
 <title>404 · ${SITE_NAME}</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/docs.css">
-<script>(function(){try{if(localStorage.getItem('opentmd_theme')==='light')document.documentElement.classList.add('light')}catch(e){}})();</script>
 </head><body class="err-page">
 <main class="err-box">
   <img src="/assets/favicon.svg" alt="" width="56" height="56">

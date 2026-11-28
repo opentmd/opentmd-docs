@@ -1,33 +1,8 @@
 (() => {
   'use strict';
 
-  const html = document.documentElement;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-
-  // ---------------------------------------------------------------- theme
-  function applyTheme(light, persist) {
-    html.classList.toggle('light', light);
-    const btn = $('#themeBtn');
-    if (btn) {
-      btn.textContent = light ? '☀' : '☾';
-      btn.setAttribute('aria-label', light ? '切换到深色模式' : '切换到浅色模式');
-    }
-    if (persist) {
-      try {
-        localStorage.setItem('opentmd_theme', light ? 'light' : 'dark');
-      } catch (_) {}
-    }
-  }
-
-  function initialTheme() {
-    try {
-      const saved = localStorage.getItem('opentmd_theme');
-      if (saved === 'light' || saved === 'dark') return saved === 'light';
-    } catch (_) {}
-    return window.matchMedia('(prefers-color-scheme: light)').matches;
-  }
-  applyTheme(initialTheme(), false);
 
   async function copyText(text) {
     try {
@@ -50,10 +25,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    $('#themeBtn')?.addEventListener('click', () => {
-      applyTheme(!html.classList.contains('light'), true);
-    });
-
     initSidebar();
     initSearch();
     initCopyButtons();
@@ -278,7 +249,7 @@
           </a>`;
         })
         .join('');
-      results.innerHTML = `<div class="search-count">共 ${items.length} 个结果${q.trim() ? '' : '（最近优先）'}</div>` + list;
+      results.innerHTML = `<div class="search-count">共 ${items.length} 个结果${q.trim() ? '' : '（按导航顺序）'}</div>` + list;
     }
 
     function move(delta) {

@@ -90,6 +90,7 @@
 | 文档 | 说明 |
 |------|------|
 | [贡献概览](contributing/index.md) | 贡献路径、评审标准与发布流程 |
+| [视觉设计规范](contributing/design-system.md) | 设计令牌、排版、组件与可访问性 |
 | [项目结构](contributing/project-structure.md) | 仓库目录布局与依赖关系 |
 | [构建指南](contributing/build.md) | 本地编译、交叉构建与部署 |
 | [测试指南](contributing/testing.md) | 测试布局、运行方式与覆盖率 |
