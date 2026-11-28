@@ -76,7 +76,8 @@ jobs:
           grep -q "assets/social-card.png" dist/zh/index.html
           grep -q "<urlset" dist/sitemap.xml
           grep -q "^# OpenTMD" dist/llms.txt
-          grep -q "^## 用户指南" dist/llms.txt
+          grep -q "^## 快速开始" dist/llms.txt
+          grep -q "^## 使用指南" dist/llms.txt
           grep -q "llms-full.txt" dist/llms.txt
           echo "docs site output OK"
 
