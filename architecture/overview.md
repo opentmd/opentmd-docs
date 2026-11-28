@@ -2,9 +2,9 @@
 
 ## 整体架构
 
-OpenTMD-Cli 采用**模块化单体架构**，所有功能编译成单个 Go 二进制文件。
+OpenTMD 采用**模块化单体架构**，所有功能编译成单个 Go 二进制文件。
 
-```
+```text
 ┌───────────────────────────────────────────────────────────┐
 │                    cmd/opentmd                             │
 │                   (Cobra CLI 入口)                          │
@@ -35,7 +35,7 @@ OpenTMD-Cli 采用**模块化单体架构**，所有功能编译成单个 Go 二
 
 ### 交互模式 (TUI)
 
-```
+```text
 用户输入 → TUI（运行中可 steer）
          → Agent.ChatTurn(ctx, input)
            → Hook: UserPromptSubmit（可阻止/改写）
@@ -57,7 +57,7 @@ OpenTMD-Cli 采用**模块化单体架构**，所有功能编译成单个 Go 二
 
 ### Prompt 模式 (非交互)
 
-```
+```text
 opentmd -p "prompt"
          → Agent.ChatToWriter() → ChatTurn（同上）
          → 输出到 stdout；错误经 llm.ProviderError 结构化返回
@@ -65,7 +65,7 @@ opentmd -p "prompt"
 
 ### Daemon 模式 (HTTP SSE)
 
-```
+```text
 POST /chat
   → 按 session_id 查找/创建 Agent（调用方应避免对同一 session 并发 /chat）
      → Agent.ChatTurn（同上）

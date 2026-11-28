@@ -202,7 +202,7 @@ SSE 事件：`session` · `text` · `tool_start` · `lsp_connect` · `permission
 | `/toolbox [list\|on <pat>\|off <pat>\|all]` | 按名字启用 / 禁用工具，支持通配符（如 `mcp__*`、`web_*`），影响 `Definitions()` 与执行 |
 | `/spec [list\|pin <path> [name]\|unpin <name>\|show <name>]` | 固定 Spec 文档（`.opentmd/specs`、`~/.opentmd/specs`），内容注入系统提示 |
 | `/plugin [list\|show <name>\|install <path> [user\|project]\|remove <name>]` | 插件管理：插件目录内 `plugin.json` 声明 skills/agents/rules，加载顺序按插件目录参与 |
-| `/import [scan\|all]` | 从 CLAUDE.md / AGENTS.md / GEMINI.md / `.cursorrules` / `.github/copilot-instructions.md`、`.claude|.cursor|.codex|.atomcode` 的 skills/agents/rules、`.mcp.json` 导入资产 |
+| `/import [scan\|all]` | 从 CLAUDE.md / AGENTS.md / GEMINI.md / `.cursorrules` / `.github/copilot-instructions.md`、`.claude\|.cursor\|.codex\|.atomcode` 的 skills/agents/rules、`.mcp.json` 导入资产 |
 | `/team [@agent,...] <prompt>` | 多个自定义 Agent 并行处理同一任务并汇总（未指定则使用全部已加载 Agent） |
 | `/schedule [list\|add <every> <prompt>\|remove <id>]` | 持久定时任务（`~/.opentmd/schedule.json`，`every` 支持 `30s/10m/2h/15`），到期由 TUI tick 自动发送 |
 | `/worktree [list\|add <path> [branch]\|remove <path> [--force]\|prune]` | git worktree 管理，便于并行分支开发 |

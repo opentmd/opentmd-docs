@@ -89,6 +89,7 @@ type ProviderError struct {
 ### 流式防御上限
 
 `llm.CollectStream` 统一限制：
+
 - 工具调用槽位 ≤ 256（`MaxToolCallSlots`）
 - 内容/工具增量总数 ≤ 20000（`MaxStreamDeltas`）
 - 超限返回 `ProviderError`，不是 panic
@@ -107,6 +108,7 @@ func New(cfg *config.Config) (llm.Provider, error) {
 ## DeepSeek 客户端 (`internal/deepseek/`)
 
 ### 特点
+
 - OpenAI 兼容 HTTP 客户端
 - 支持流式 (SSE) 和非流式调用
 - 支持 Tool Calling (function calling)
@@ -143,6 +145,7 @@ type Client struct {
 ### 工具 schema 规范化
 
 发送前 `normalizeSchema` 复制并补全：
+
 - 缺 `type` 但有 `properties` → `object`
 - 对象补 `properties:{}` 与 `required:[]`
 - `enum` 缺 `type` 时按首个值推断
@@ -167,7 +170,8 @@ type Client struct {
 ### 流式响应解析
 
 SSE 格式：
-```
+
+```text
 data: {"choices":[{"delta":{"content":"Hello"},"finish_reason":null}]}
 data: [DONE]
 ```

@@ -17,6 +17,7 @@ MCP (Model Context Protocol) 允许 OpenTMD 通过 stdio 连接外部工具服�
 ```
 
 加载路径：
+
 - `~/.opentmd/mcp.json` — 全局
 - `<project>/.opentmd/mcp.json` / `.mcp.json` — 项目级
 
@@ -24,7 +25,7 @@ MCP (Model Context Protocol) 允许 OpenTMD 通过 stdio 连接外部工具服�
 
 MCP 工具以 `mcp__<server>__<tool>` 格式注册：
 
-```
+```text
 mcp__filesystem__read_file
 mcp__filesystem__write_file
 mcp__github__create_issue
@@ -32,7 +33,7 @@ mcp__github__create_issue
 
 OpenAI 兼容接口只接受 `^[a-zA-Z0-9_-]{1,64}$`。超长或含非法字符的名称会清洗为：
 
-```
+```text
 mcp__<sanitized-base>__<sha256(len:server:len:tool)[:32]>
 ```
 

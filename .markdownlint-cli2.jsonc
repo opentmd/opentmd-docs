@@ -1,0 +1,22 @@
+// Markdown lint rules for the OpenTMD documentation.
+// Run with: npm run lint:md
+{
+  "globs": ["**/*.md"],
+  "ignores": [
+    "node_modules/**",
+    "site/node_modules/**",
+    "site/dist/**",
+    ".opentmd-cli/**"
+  ],
+  "config": {
+    // Chinese technical prose and wide parameter tables legitimately exceed
+    // 80 columns; line length is not a useful gate for this repository.
+    "MD013": false,
+    // Repeated headings are fine in different sections (e.g. "示例").
+    "MD024": { "siblings_only": true },
+    // Allow semantic HTML that the static site renders safely.
+    "MD033": {
+      "allowed_elements": ["br", "details", "img", "kbd", "sub", "summary", "sup"]
+    }
+  }
+}

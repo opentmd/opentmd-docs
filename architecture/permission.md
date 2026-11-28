@@ -10,7 +10,7 @@
 
 ## 权限分类规则
 
-```
+```text
 read_file, grep, glob, list_directory, ast_grep, todo_sources → AutoApprove（工作区外读仍分级）
 write_file, edit_file, search_replace               → RequireApproval（工作区外 Always）
 bash, run_shell, bash_start, pwsh                   → RequireApproval（危险命令 Always）
@@ -43,13 +43,13 @@ mcp__* 且 annotations.readOnlyHint=true
 
 以下模式会被识别为 `RequireApprovalAlways`：
 
-`rm -rf`, `rm -fr`, `sudo `, `mkfs`, `dd if=`, `:(){`, `chmod -r`,
+`rm -rf`, `rm -fr`, `sudo`（后跟空格）, `mkfs`, `dd if=`, `:(){`, `chmod -r`,
 `> /dev/sd`, `shutdown`, `reboot`, `curl | sh`, `wget | sh`,
 `git push --force/-f`, `git reset --hard`, `drop table`, `drop database`
 
 ## 审批会话流
 
-```
+```text
 工具执行请求
     ↓
 权限检查 (Check)

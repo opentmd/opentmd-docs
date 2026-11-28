@@ -2,7 +2,7 @@
 
 ## 目录布局
 
-```
+```text
 opentmd-cli/
 ├── cmd/opentmd/              # CLI 入口（Cobra）
 │   ├── main.go               # 根命令、login、config
@@ -84,7 +84,7 @@ opentmd-cli/
 
 ## 依赖关系
 
-```
+```text
 cmd/opentmd
   └── internal/agent
         ├── internal/tool ── internal/{fileio,shell,grep,glob,lsp,mcp,skill,...}
@@ -122,7 +122,7 @@ cmd/opentmd
 `~/.opentmd/` 中 `sessions/` `plugins/` `skills/` 由 `config.Ensure()` 启动时创建
 （`config.LayoutDirs`），其余文件按需惰性生成：
 
-```
+```text
 ~/.opentmd/
 ├── config.toml       # 主配置（首次启动生成）
 ├── mcp.json          # MCP 服务器

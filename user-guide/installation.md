@@ -28,7 +28,13 @@ curl -fsSL https://raw.githubusercontent.com/opentmd/opentmd-cli/master/scripts/
 指定版本或安装目录：
 
 ```bash
-curl -fsSL .../install.sh | bash -s -- --version v0.1.0
+# 指定版本
+curl -fsSL https://www.opentmd.com/install.sh | bash -s -- --version v0.1.0
+
+# 指定安装目录（远程脚本）
+curl -fsSL https://www.opentmd.com/install.sh | OPENTMD_INSTALL_DIR=~/.local/bin bash
+
+# 指定安装目录（本地源码）
 OPENTMD_INSTALL_DIR=~/.local/bin ./scripts/install.sh
 ```
 

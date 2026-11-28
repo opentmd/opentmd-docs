@@ -1,6 +1,12 @@
-# Docs site build output
+# Dependencies (root: markdownlint; site: marked)
+node_modules/
 site/node_modules/
+
+# Docs site build output
 site/dist/
+
+# Link checker cache
+.lycheecache
 
 # Installer fetched from opentmd-cli at build time
 scripts/install.sh

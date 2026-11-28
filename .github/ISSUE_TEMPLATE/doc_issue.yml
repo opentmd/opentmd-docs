@@ -1,0 +1,57 @@
+name: 文档问题
+description: 报告错误、过时、缺漏或难以理解的内容
+title: "[docs] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量提供页面链接与复现步骤。
+        安全问题请使用[私密漏洞报告](https://github.com/opentmd/opentmd-cli/security/advisories/new)，不要公开披露。
+  - type: input
+    id: page
+    attributes:
+      label: 页面链接或文件路径
+      description: 在线页面 URL，或仓库内的 Markdown 路径。
+      placeholder: https://www.opentmd.com/zh/usage.html 或 user-guide/usage.md
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题类型
+      options:
+        - 内容错误（命令、参数、默认值）
+        - 内容过时（版本或行为已变化）
+        - 表述不清或缺少步骤
+        - 链接失效
+        - 站点或工具链（构建、样式、搜索、CI）
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题描述
+      description: 实际看到的内容，以及为什么它有问题。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望内容
+      description: 你期望看到的内容、示例或参考链接。
+  - type: input
+    id: context
+    attributes:
+      label: 环境信息（可选）
+      description: 如涉及 CLI 行为，请提供 opentmd --version、操作系统与相关配置（请先脱敏）。
+      placeholder: opentmd v0.1.0 / macOS 15 / Go 1.22
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索现有 Issue，确认没有重复。
+          required: true
+        - label: 我提交的内容不包含密钥、Token 或未公开的敏感信息。
+          required: true

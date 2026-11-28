@@ -28,7 +28,7 @@ type Agent struct {
 
 ## 执行流程
 
-```
+```text
 用户输入（TUI busy 时可 Steer）
     ↓
 UserPromptSubmit hook（可阻止/改写）
@@ -115,6 +115,7 @@ using the provided tools.
 ```
 
 规则包括：
+
 - 先分析再行动；优先使用只读工具，安全的只读调用可以批量并行
 - 所有路径相对于用户工作目录
 - 工具失败时解释错误并尝试替代方案
@@ -170,7 +171,7 @@ Agent 暴露 Session 操作接口供 TUI 调用：
 `Agent.RunTeam(ctx, prompt, names, onStatus)`（`internal/agent/commands.go`）把同一
 `prompt` 分发给多个自定义 Agent **并行**执行，再把各自的报告汇总回主上下文：
 
-```
+```text
 /team                 # 不指定则使用全部已加载 Agent
 /team @reviewer,@tester 审查这次改动
 ```

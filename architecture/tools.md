@@ -36,6 +36,7 @@ r.Register(llm.ToolDefinition{...}, handler)
 ```
 
 每个工具包含：
+
 - `ToolDefinition` — 工具名称、描述、参数 JSON Schema
 - `Handler` — 实际执行函数
 
@@ -182,7 +183,7 @@ r.Register(llm.ToolDefinition{...}, handler)
 
 ## 工具执行流程
 
-```
+```text
 Agent 检测到 Tool Call
     ↓
 解析 ToolCall.Name + Arguments (JSON)
@@ -200,7 +201,7 @@ Registry.Execute(name, args)
 
 `Runtime.Execute` 不再是一条直线，而是固定顺序的 `ToolMiddleware` 链：
 
-```
+```text
 plan mode 拦截
   → 参数修复 + schema 类型纠正
   → PreToolUse hooks（可改写参数）

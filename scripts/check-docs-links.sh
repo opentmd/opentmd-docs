@@ -14,6 +14,7 @@ md_files() {
   find . -name '*.md' \
     -not -path './.git/*' \
     -not -path './.opentmd-cli/*' \
+    -not -path './node_modules/*' \
     -not -path './site/node_modules/*' \
     -not -path './site/dist/*' \
     | sort

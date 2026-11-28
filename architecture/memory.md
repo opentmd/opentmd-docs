@@ -12,7 +12,7 @@
 
 ## 文件格式
 
-纯 `- ` 子弹列表格式，人工可编辑、git-diffable：
+纯 `-` 开头的子弹列表格式，人工可编辑、git-diffable：
 
 ```markdown
 - prefers tabs over spaces
@@ -24,7 +24,7 @@
 
 每轮对话开始时，合并的 memory 内容会注入到 system prompt：
 
-```
+```text
 === MEMORY ===
 The user has asked you to remember these facts and preferences:
 
