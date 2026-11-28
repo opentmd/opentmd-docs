@@ -109,7 +109,7 @@ TUI 内部通过 `tea.Msg` 传递异步事件：
 - 主命令在 `handleSlash` 的 switch 中；二级命令由 `handleExtraSlash` 先分发（`commands_extra.go`）
 - 任何 `tea.Cmd` 都不得阻塞 Bubble Tea 循环：Agent 回合在独立 goroutine 中运行，经 `program.Send` 回传 `chunkMsg/statusMsg/doneMsg`
 - 忙碌时普通输入走 `Agent.Steer`；斜杠命令要求先取消
-- 新增命令需同步：`slashCommands`、`handleSlash` / `handleExtraSlash`、`/help` 文本、`docs/user-guide/commands.md`
+- 新增命令需同步：`slashCommands`、`handleSlash` / `handleExtraSlash`、`/help` 文本、`reference/commands.md`
 
 ## ASCII 艺术 Logo
 
@@ -186,7 +186,7 @@ TUI **默认选择模式**（不捕获鼠标），可直接右键 / 拖拽选中
 命令名集中登记在 `slash.go`（`slashCommands` 提供补全与 `/help`、`slashAliases` 做别名改写），
 分发入口在 `tui.go` 的 `handleSlash`，二级命令由 `commands_extra.go` 的
 `handleExtraSlash` 先处理。**新增命令需同步三处**（`slashCommands` / `/help` 文本 /
-`docs/user-guide/commands.md`）。
+`reference/commands.md`）。
 
 | 命令 | 说明 |
 |------|------|
@@ -198,8 +198,8 @@ TUI **默认选择模式**（不捕获鼠标），可直接右键 / 拖拽选中
 | `/export [file]` | 导出会话到文件 |
 | `/exit` `/quit` | 退出 |
 
-完整列表见 `/help` 或 [使用指南](../user-guide/usage.md)，别名对照见
-[命令参考 — 命令别名](../user-guide/commands.md#命令别名)。
+完整列表见 `/help` 或 [使用指南](../guides/usage.md)，别名对照见
+[命令参考 — 命令别名](../reference/commands.md#命令别名)。
 
 ## 状态栏
 

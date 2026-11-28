@@ -3,15 +3,15 @@
   "tagline": "开源终端 AI 编码助手",
   "description": "OpenTMD 是开源的终端 AI 编码助手：Go 单二进制，支持任意 OpenAI 兼容模型，提供 TUI、Headless、Daemon、WebUI、VS Code、MCP 与 LSP。",
   "siteUrl": "https://www.opentmd.com",
-  "repoUrl": "https://github.com/opentmd/opentmd-cli",
-  "branch": "master",
+  "repoUrl": "https://github.com/opentmd/opentmd",
+  "branch": "main",
   "docsRepoUrl": "https://github.com/opentmd/opentmd-docs",
   "docsBranch": "main",
   "lang": "zh-CN",
   "groups": [
     {
-      "id": "guide",
-      "title": "用户指南",
+      "id": "start",
+      "title": "快速开始",
       "items": [
         {
           "slug": "index",
@@ -20,40 +20,94 @@
           "description": "OpenTMD 文档中心与快速导航"
         },
         {
+          "slug": "quickstart",
+          "title": "快速上手",
+          "src": "getting-started/quickstart.md",
+          "description": "5 分钟完成安装、登录、首次会话与验证"
+        },
+        {
           "slug": "installation",
           "title": "安装指南",
-          "src": "user-guide/installation.md",
+          "src": "getting-started/installation.md",
           "description": "curl / npm / 源码 / Go 编译安装，平台要求与安装验证"
+        },
+        {
+          "slug": "upgrade",
+          "title": "升级指南",
+          "src": "getting-started/upgrade.md",
+          "description": "升级、发布通道、版本固定与回滚"
         },
         {
           "slug": "uninstall",
           "title": "卸载指南",
-          "src": "user-guide/uninstall.md",
+          "src": "getting-started/uninstall.md",
           "description": "分组卸载、配置清理、备份与回滚"
-        },
-        {
-          "slug": "usage",
-          "title": "使用指南",
-          "src": "user-guide/usage.md",
-          "description": "TUI、Headless、记忆、压缩、Skills / Agents / Rules"
-        },
-        {
-          "slug": "commands",
-          "title": "命令参考",
-          "src": "user-guide/commands.md",
-          "description": "CLI 全局参数、子命令与 TUI 斜杠命令参考"
-        },
-        {
-          "slug": "configuration",
-          "title": "配置指南",
-          "src": "user-guide/configuration.md",
-          "description": "config.toml 字段、Provider 预设、LSP 与环境变量"
         }
       ]
     },
     {
-      "id": "architecture",
-      "title": "架构设计",
+      "id": "guides",
+      "title": "使用指南",
+      "items": [
+        {
+          "slug": "usage",
+          "title": "日常使用",
+          "src": "guides/usage.md",
+          "description": "TUI、Headless、记忆、压缩、Skills / Agents / Rules"
+        },
+        {
+          "slug": "configuration",
+          "title": "配置指南",
+          "src": "guides/configuration.md",
+          "description": "config.toml 字段、Provider 预设、LSP 与环境变量"
+        },
+        {
+          "slug": "workflows",
+          "title": "常用工作流",
+          "src": "guides/workflows.md",
+          "description": "代码审查、测试修复、重构、CI 与 IDE 集成"
+        },
+        {
+          "slug": "troubleshooting",
+          "title": "故障排查",
+          "src": "guides/troubleshooting.md",
+          "description": "安装、Provider、模型、MCP、LSP、权限与升级问题"
+        },
+        {
+          "slug": "faq",
+          "title": "常见问题",
+          "src": "guides/faq.md",
+          "description": "费用、隐私、离线、多项目与平台支持"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "参考",
+      "items": [
+        {
+          "slug": "commands",
+          "title": "命令参考",
+          "src": "reference/commands.md",
+          "description": "CLI 全局参数、子命令与 TUI 斜杠命令参考"
+        },
+        {
+          "slug": "environment-variables",
+          "title": "环境变量",
+          "src": "reference/environment-variables.md",
+          "description": "运行时、安装器与 Provider API Key 环境变量"
+        },
+        {
+          "slug": "glossary",
+          "title": "术语表",
+          "src": "reference/glossary.md",
+          "description": "Agent、Session、Turn、Tool、MCP、LSP 等术语"
+        }
+      ]
+    },
+    {
+      "id": "architecture-core",
+      "title": "核心架构",
       "items": [
         {
           "slug": "overview",
@@ -68,28 +122,10 @@
           "description": "多步循环、PromptFragment、工具调度与子 Agent"
         },
         {
-          "slug": "config",
-          "title": "配置系统",
-          "src": "architecture/config.md",
-          "description": "TOML 配置读写、Provider 预设与目录布局"
-        },
-        {
-          "slug": "provider",
-          "title": "Provider",
-          "src": "architecture/provider.md",
-          "description": "统一 LLM 接口与 OpenAI 兼容 / Ollama 实现"
-        },
-        {
           "slug": "tools",
           "title": "工具系统",
           "src": "architecture/tools.md",
           "description": "工具注册、执行中间件、权限与结果回填"
-        },
-        {
-          "slug": "tui",
-          "title": "TUI 界面",
-          "src": "architecture/tui.md",
-          "description": "Bubble Tea 界面、斜杠命令、弹窗与快捷键"
         },
         {
           "slug": "session",
@@ -110,10 +146,22 @@
           "description": "/compact 摘要策略与 sacred floor"
         },
         {
-          "slug": "hooks",
-          "title": "Hooks",
-          "src": "architecture/hooks.md",
-          "description": "PreToolUse / PostToolUse / UserPromptSubmit 钩子"
+          "slug": "config",
+          "title": "配置系统",
+          "src": "architecture/config.md",
+          "description": "TOML 配置读写、Provider 预设与目录布局"
+        },
+        {
+          "slug": "provider",
+          "title": "Provider",
+          "src": "architecture/provider.md",
+          "description": "统一 LLM 接口与 OpenAI 兼容 / Ollama 实现"
+        },
+        {
+          "slug": "tui",
+          "title": "TUI 界面",
+          "src": "architecture/tui.md",
+          "description": "Bubble Tea 界面、斜杠命令、弹窗与快捷键"
         },
         {
           "slug": "permission",
@@ -134,6 +182,18 @@
           "description": "/quality 命令来源与失败证据"
         },
         {
+          "slug": "hooks",
+          "title": "Hooks",
+          "src": "architecture/hooks.md",
+          "description": "PreToolUse / PostToolUse / UserPromptSubmit 钩子"
+        }
+      ]
+    },
+    {
+      "id": "architecture-integrations",
+      "title": "集成与运行时",
+      "items": [
+        {
           "slug": "mcp",
           "title": "MCP",
           "src": "architecture/mcp.md",
@@ -146,10 +206,10 @@
           "description": "语言服务器客户端与实时诊断"
         },
         {
-          "slug": "ide-extensions",
-          "title": "IDE 扩展",
-          "src": "architecture/ide-extensions.md",
-          "description": "VS Code 扩展与 daemon HTTP/SSE 契约"
+          "slug": "dap",
+          "title": "DAP 调试",
+          "src": "architecture/dap.md",
+          "description": "Debug Adapter Protocol 客户端（未接线）"
         },
         {
           "slug": "daemon",
@@ -162,6 +222,12 @@
           "title": "WebUI",
           "src": "architecture/webui.md",
           "description": "内置浏览器工作台：聊天与审批弹窗"
+        },
+        {
+          "slug": "ide-extensions",
+          "title": "IDE 扩展",
+          "src": "architecture/ide-extensions.md",
+          "description": "VS Code 扩展与 daemon HTTP/SSE 契约"
         },
         {
           "slug": "semantic",
@@ -204,59 +270,59 @@
           "title": "遥测",
           "src": "architecture/telemetry.md",
           "description": "可选匿名遥测：默认关闭、脱敏、本地队列"
-        },
-        {
-          "slug": "dap",
-          "title": "DAP 调试",
-          "src": "architecture/dap.md",
-          "description": "Debug Adapter Protocol 客户端（未接线）"
         }
       ]
     },
     {
-      "id": "development",
-      "title": "开发指南",
+      "id": "contributing",
+      "title": "贡献指南",
       "items": [
+        {
+          "slug": "contributing",
+          "title": "贡献概览",
+          "src": "contributing/index.md",
+          "description": "文档与代码贡献路径、评审标准与发布流程"
+        },
         {
           "slug": "project-structure",
           "title": "项目结构",
-          "src": "development/project-structure.md",
+          "src": "contributing/project-structure.md",
           "description": "仓库目录布局、依赖关系与数据目录"
         },
         {
           "slug": "build",
           "title": "构建指南",
-          "src": "development/build.md",
+          "src": "contributing/build.md",
           "description": "本地编译、交叉构建与部署"
         },
         {
-          "slug": "scripts",
-          "title": "脚本参考",
-          "src": "development/scripts.md",
-          "description": "install / build / deploy / uninstall 脚本用法"
+          "slug": "testing",
+          "title": "测试指南",
+          "src": "contributing/testing.md",
+          "description": "测试布局、运行方式与覆盖率"
         },
         {
           "slug": "versioning",
           "title": "版本管理",
-          "src": "development/versioning.md",
+          "src": "contributing/versioning.md",
           "description": "SemVer、CHANGELOG、发布通道与 release.sh"
         },
         {
           "slug": "release",
           "title": "发布指南",
-          "src": "development/release.md",
+          "src": "contributing/release.md",
           "description": "GitHub Release、npm 发布与质量门禁"
         },
         {
-          "slug": "testing",
-          "title": "测试指南",
-          "src": "development/testing.md",
-          "description": "测试布局、运行方式与覆盖率"
+          "slug": "scripts",
+          "title": "脚本参考",
+          "src": "contributing/scripts.md",
+          "description": "install / build / deploy / uninstall 脚本用法"
         },
         {
           "slug": "style-guide",
           "title": "文档风格指南",
-          "src": "development/style-guide.md",
+          "src": "contributing/style-guide.md",
           "description": "写作规范、术语表、示例与审阅清单"
         }
       ]

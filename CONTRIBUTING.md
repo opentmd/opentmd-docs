@@ -1,7 +1,7 @@
 # 贡献指南
 
-感谢你帮助改进 OpenTMD 文档。本仓库是 OpenTMD 的公开文档源，包含用户指南、
-架构设计与开发指南，以及基于这些 Markdown 构建的静态文档站点。
+感谢你帮助改进 OpenTMD 文档。本仓库是 OpenTMD 的公开文档源，包含快速开始、使用指南、参考、
+架构设计与贡献指南，以及基于这些 Markdown 构建的静态文档站点。
 
 参与贡献即表示你同意遵守 [行为准则](CODE_OF_CONDUCT.md)。安全问题请按
 [安全政策](SECURITY.md) 私密报告，不要提交公开 Issue。
@@ -14,7 +14,7 @@
 - **改进站点**：构建脚本、样式、搜索、可访问性与 SEO（`site/`）。
 - **工具链**：文档 lint、链接检查、CI 与部署流程。
 
-产品代码、Issue 与 Release 属于 [opentmd-cli][cli-repo] 仓库；本仓库不接受
+产品代码、Issue 与 Release 属于 [opentmd][cli-repo] 仓库；本仓库不接受
 CLI 代码变更。
 
 ## 仓库结构
@@ -22,9 +22,11 @@ CLI 代码变更。
 | 路径 | 内容 |
 |------|------|
 | `README.md` | 文档首页（同时是站点首页内容） |
-| `user-guide/` | 面向使用者的安装、卸载、使用、命令与配置文档 |
+| `getting-started/` | 快速上手、安装、升级与卸载 |
+| `guides/` | 日常使用、配置、常见工作流、故障排查与 FAQ |
+| `reference/` | 命令、环境变量与术语表 |
 | `architecture/` | 架构与模块设计 |
-| `development/` | 构建、发布、测试、版本与文档风格指南 |
+| `contributing/` | 贡献概览、构建、测试、版本、发布、脚本与文档风格 |
 | `site/` | 静态站点生成器、样式、导航与部署配置 |
 | `scripts/` | 链接检查与安装脚本获取 |
 | `.github/` | CI、Issue/PR 模板与依赖更新 |
@@ -59,18 +61,18 @@ npm --prefix site ci
 站点构建时会尝试把 CLI 仓库的 `install.sh` 复制到产物根目录。离线环境可先运行：
 
 ```bash
-OPENTMD_CLI_ROOT=/path/to/opentmd-cli ./scripts/fetch-install.sh
+OPENTMD_SRC_ROOT=/path/to/opentmd ./scripts/fetch-install.sh
 ```
 
 ## 修改文档
 
-1. 在对应目录编辑 Markdown，遵循 [文档风格指南](development/style-guide.md)。
+1. 在对应目录编辑 Markdown，遵循 [文档风格指南](contributing/style-guide.md)。
 2. 新增页面时，在 `site/nav.json` 的 `groups[].items` 中登记 `slug`、`title`、
    `src`，并确认顺序合理。
 3. 运行 `npm run check`，确认 lint、链接检查和站点构建全部通过。
 4. 提交 Pull Request，并按模板填写变更说明与自检结果。
 
-未登记到 `site/nav.json` 的 `user-guide/`、`architecture/`、`development/` 文档
+未登记到 `site/nav.json` 的 `getting-started/`、`guides/`、`reference/`、`architecture/`、`contributing/` 文档
 不会出现在站点上，且链接检查会失败。
 
 ### 内容要求
@@ -118,5 +120,5 @@ OPENTMD_CLI_ROOT=/path/to/opentmd-cli ./scripts/fetch-install.sh
 
 提交贡献即表示你同意以本仓库的 [MIT License](LICENSE) 授权你的贡献。
 
-[cli-repo]: https://github.com/opentmd/opentmd-cli
+[cli-repo]: https://github.com/opentmd/opentmd
 [conventional]: https://www.conventionalcommits.org/zh-hans/

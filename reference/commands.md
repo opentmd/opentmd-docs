@@ -1,4 +1,7 @@
-# CLI 命令参考
+# 命令参考
+
+本页列出 `opentmd` 的全局参数、子命令、退出码与 TUI 斜杠命令。参数以实际
+`opentmd --help` 输出为准；每个子命令都可以用 `opentmd <command> --help` 查看详细说明。
 
 ## 根命令
 
@@ -46,7 +49,7 @@ opentmd config test   # 探测当前 provider：端点 / Key / 模型 / 路径
 
 `config test` 会打印 `reachable` / `key_rejected` / `payment_required` / `model_missing` /
 `wrong_path` / `rate_limited` / `unreachable`，非可用状态返回非零退出码。
-状态行本身走 `internal/i18n`，跟随 `OPENTMD_LANG` / `LANG` 输出中文或英文（见[配置指南 — CLI 文案语言](configuration.md#cli-文案语言)）。
+状态行本身走 `internal/i18n`，跟随 `OPENTMD_LANG` / `LANG` 输出中文或英文（见[配置指南 — CLI 文案语言](../guides/configuration.md#cli-文案语言)）。
 
 ### `opentmd telemetry`
 
@@ -72,7 +75,9 @@ opentmd upgrade --version v0.2.0   # 安装指定版本
 opentmd upgrade --force    # 强制重装
 ```
 
-使用 fork 时设置 `OPENTMD_REPO=owner/name`。安装目录不可写时请用 `sudo` 或重新运行安装脚本。
+发布通道：`--channel stable|beta|nightly` 或 `OPENTMD_CHANNEL`；`--force` 重装当前版本；
+`--version` 固定到某个 tag。使用 fork 时设置 `OPENTMD_REPO=owner/name`。安装目录不可写时
+请用 `sudo` 或重新运行安装脚本。详见 [升级指南](../getting-started/upgrade.md)。
 
 ### `opentmd mcp`
 
@@ -92,6 +97,13 @@ opentmd mcp add myserver --command npx --global=false   # 写入项目级 .mcp.j
 | `add <name>` | `--command`、`--args`、`--global`（默认 `true`） | 新增或更新（同名覆盖） |
 
 `--global=false` 时写入项目级配置：若已存在 `.opentmd/mcp.json` 则写该文件，否则写 `.mcp.json`（后者常被提交到仓库，便于团队共享）。
+
+### `opentmd help`
+
+```bash
+opentmd help
+opentmd help <command>   # 等价于 opentmd <command> --help
+```
 
 ### `opentmd completion`
 
@@ -132,7 +144,7 @@ SSE 事件：`session` · `text` · `tool_start` · `lsp_connect` · `permission
 
 ## TUI 斜杠命令
 
-完整列表见 [使用指南 — TUI 命令](usage.md#tui-斜杠命令)。
+完整列表见 [使用指南 — TUI 命令](../guides/usage.md#tui-斜杠命令)。
 
 常用：
 
@@ -288,3 +300,10 @@ curl -s http://127.0.0.1:13456/config | jq .
 |--------|------|
 | 0 | 正常退出 |
 | 1 | 一般错误 |
+
+## 相关
+
+- [快速上手](../getting-started/quickstart.md)
+- [配置指南](../guides/configuration.md)
+- [环境变量](environment-variables.md)
+- [故障排查](../guides/troubleshooting.md)

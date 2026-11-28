@@ -167,7 +167,7 @@ cd your-project && opentmd
     </div>
     <div class="cta-final-actions">
       <a class="btn btn-primary btn-lg" href="{{DOCS_URL}}">阅读文档</a>
-      <a class="btn btn-ghost btn-lg" href="{{REPO_URL}}/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">参与贡献 ↗</a>
+      <a class="btn btn-ghost btn-lg" href="{{DOCS_REPO_URL}}/blob/{{DOCS_BRANCH}}/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">参与贡献 ↗</a>
     </div>
   </section>
 </main>
@@ -178,9 +178,9 @@ cd your-project && opentmd
     <div><strong>{{SITE_NAME}}</strong><span>开源终端 AI 编码助手</span></div>
   </div>
   <nav class="lfoot-cols" aria-label="页脚导航">
-    <div><b>产品</b><a href="{{DOCS_URL}}">文档</a><a href="{{DOCS_URL}}">快速开始</a><a href="{{REPO_URL}}/releases" target="_blank" rel="noopener noreferrer">Releases</a></div>
-    <div><b>社区</b><a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="{{REPO_URL}}/issues" target="_blank" rel="noopener noreferrer">Issues</a><a href="{{REPO_URL}}/discussions" target="_blank" rel="noopener noreferrer">Discussions</a></div>
-    <div><b>项目</b><a href="{{REPO_URL}}/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">贡献指南</a><a href="{{REPO_URL}}/blob/master/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a><a href="{{REPO_URL}}/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG</a><a href="{{REPO_URL}}/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></div>
+    <div><b>产品</b><a href="{{DOCS_URL}}">文档</a><a href="/zh/quickstart.html">快速开始</a><a href="{{REPO_URL}}/releases" target="_blank" rel="noopener noreferrer">Releases</a></div>
+    <div><b>社区</b><a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="{{DOCS_REPO_URL}}/issues" target="_blank" rel="noopener noreferrer">Issues</a></div>
+    <div><b>项目</b><a href="{{DOCS_REPO_URL}}/blob/{{DOCS_BRANCH}}/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">贡献指南</a><a href="{{DOCS_REPO_URL}}/blob/{{DOCS_BRANCH}}/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a><a href="{{DOCS_REPO_URL}}/blob/{{DOCS_BRANCH}}/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG</a><a href="{{DOCS_REPO_URL}}/blob/{{DOCS_BRANCH}}/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></div>
   </nav>
   <div class="lfoot-copy">© {{YEAR}} {{SITE_NAME}} contributors</div>
 </footer>

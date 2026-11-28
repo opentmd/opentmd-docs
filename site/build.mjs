@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Build the OpenTMD documentation site from the repo's markdown files
- * (README.md / user-guide / architecture / development).
+ * (README.md / getting-started / guides / reference / architecture / contributing).
  *
  * Output: site/dist/
  *   index.html             landing page
@@ -17,8 +17,8 @@ import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-// This repo is the documentation source: user-guide / architecture / development
-// live at the repo root, next to site/.
+// This repo is the documentation source: getting-started / guides / reference /
+// architecture / contributing live at the repo root, next to site/.
 const DOCS_ROOT = path.resolve(__dirname, '..');
 const REPO_ROOT = DOCS_ROOT;
 const DIST = path.join(__dirname, 'dist');
@@ -26,8 +26,8 @@ const ASSETS = path.join(__dirname, 'assets');
 
 const nav = JSON.parse(await fs.readFile(path.join(__dirname, 'nav.json'), 'utf8'));
 const SITE_URL = (nav.siteUrl || 'https://www.opentmd.com').replace(/\/+$/, '');
-const REPO_URL = nav.repoUrl || 'https://github.com/opentmd/opentmd-cli';
-const BRANCH = nav.branch || 'master';
+const REPO_URL = nav.repoUrl || 'https://github.com/opentmd/opentmd';
+const BRANCH = nav.branch || 'main';
 // Source links ("edit this page", issues) point at this docs repo; project
 // links (README, CHANGELOG, npm, releases) keep pointing at the CLI repo.
 const DOCS_REPO_URL = (nav.docsRepoUrl || REPO_URL).replace(/\/+$/, '');
@@ -110,7 +110,7 @@ const assetJobs = new Map(); // dist-relative target -> absolute source
 
 /**
  * Rewrite one markdown link for the static site.
- * pageSrc is relative to docs/ (e.g. user-guide/usage.md).
+ * pageSrc is relative to the repo root (e.g. guides/usage.md).
  */
 function rewriteLink(href, pageSrc) {
   if (isAbsolute(href)) return null;
@@ -352,8 +352,8 @@ function renderPage({ item, body, headings, description, updated, readingMinutes
     <nav>${renderSidebar(item.slug)}</nav>
     <div class="dside-foot">
       <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-      <a href="${REPO_URL}/blob/${BRANCH}/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG</a>
+      <a href="${DOCS_REPO_URL}/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      <a href="${DOCS_REPO_URL}/blob/${DOCS_BRANCH}/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG</a>
     </div>
   </aside>
   <main class="dmain" id="doc-main">
@@ -378,11 +378,11 @@ function renderPage({ item, body, headings, description, updated, readingMinutes
   <div class="dfoot-links">
     <a href="./index.html">文档</a>
     <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>
-    <a href="${REPO_URL}/blob/${BRANCH}/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">贡献</a>
-    <a href="${REPO_URL}/blob/${BRANCH}/SECURITY.md" target="_blank" rel="noopener noreferrer">安全</a>
+    <a href="${DOCS_REPO_URL}/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>
+    <a href="${DOCS_REPO_URL}/blob/${DOCS_BRANCH}/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">贡献</a>
+    <a href="${DOCS_REPO_URL}/blob/${DOCS_BRANCH}/SECURITY.md" target="_blank" rel="noopener noreferrer">安全</a>
     <a href="https://www.npmjs.com/package/@opentmd/cli" target="_blank" rel="noopener noreferrer">npm</a>
-    <a href="${REPO_URL}/blob/${BRANCH}/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+    <a href="${DOCS_REPO_URL}/blob/${DOCS_BRANCH}/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
   </div>
   <div class="dfoot-copy">© ${new Date().getFullYear()} ${SITE_NAME} contributors</div>
 </footer>
@@ -422,6 +422,8 @@ async function buildLanding() {
     '{{SITE_NAME}}': SITE_NAME,
     '{{SITE_URL}}': SITE_URL,
     '{{REPO_URL}}': REPO_URL,
+    '{{DOCS_REPO_URL}}': DOCS_REPO_URL,
+    '{{DOCS_BRANCH}}': DOCS_BRANCH,
     '{{DOCS_URL}}': '/zh/index.html',
     '{{YEAR}}': String(new Date().getFullYear()),
     '{{DESCRIPTION}}': SITE_DESC,
@@ -457,11 +459,11 @@ async function buildSecurityTxt() {
   await writeText(
     '.well-known/security.txt',
     [
-      'Contact: https://github.com/opentmd/opentmd-cli/security/advisories/new',
+      'Contact: https://github.com/opentmd/opentmd/security/advisories/new',
       'Expires: 2027-12-31T23:59:59.000Z',
       'Preferred-Languages: zh, en',
       `Canonical: ${SITE_URL}/.well-known/security.txt`,
-      'Policy: https://github.com/opentmd/opentmd-cli/blob/master/SECURITY.md',
+      'Policy: https://github.com/opentmd/opentmd/blob/main/SECURITY.md',
       '',
     ].join('\n'),
   );

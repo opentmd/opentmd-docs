@@ -58,4 +58,4 @@ opentmd telemetry upload --endpoint https://example.com/ingest
 
 ## 配置
 
-环境变量见 [配置指南 — 环境变量](../user-guide/configuration.md#环境变量)。
+环境变量见 [配置指南 — 环境变量](../guides/configuration.md#环境变量)。

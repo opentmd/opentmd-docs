@@ -63,5 +63,5 @@ The user has asked you to remember these facts and preferences:
 
 ## 相关
 
-- TUI 命令详见 [使用指南](../user-guide/usage.md#持久记忆)
+- TUI 命令详见 [使用指南](../guides/usage.md#持久记忆)
 - 对话压缩见 [Compaction](compaction.md)（独立模块，不修改 memory.md）

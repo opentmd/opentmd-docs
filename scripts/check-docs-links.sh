@@ -13,7 +13,7 @@ cd "$ROOT"
 md_files() {
   find . -name '*.md' \
     -not -path './.git/*' \
-    -not -path './.opentmd-cli/*' \
+    -not -path './.opentmd-src/*' \
     -not -path './node_modules/*' \
     -not -path './site/node_modules/*' \
     -not -path './site/dist/*' \
@@ -77,7 +77,7 @@ if [[ -f site/nav.json ]]; then
     if ! grep -qF "\"src\": \"$rel\"" site/nav.json; then
       unregistered+=("$rel")
     fi
-  done < <(find user-guide architecture development -name '*.md' | sort)
+  done < <(find getting-started guides reference architecture contributing -name '*.md' | sort)
 
   if ((${#unregistered[@]} > 0)); then
     echo "error: docs missing from site/nav.json (site would hide them):" >&2

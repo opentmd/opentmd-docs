@@ -5,9 +5,11 @@ on:
     branches: [main]
     paths:
       - 'README.md'
-      - 'user-guide/**'
+      - 'getting-started/**'
+      - 'guides/**'
+      - 'reference/**'
       - 'architecture/**'
-      - 'development/**'
+      - 'contributing/**'
       - 'site/**'
       - 'scripts/**'
       - '.github/workflows/pages.yml'
@@ -34,8 +36,8 @@ jobs:
       # The installer served at /install.sh is owned by the CLI repo.
       - uses: actions/checkout@v4
         with:
-          repository: opentmd/opentmd-cli
-          path: .opentmd-cli
+          repository: opentmd/opentmd
+          path: .opentmd-src
 
       - uses: actions/setup-node@v4
         with:
@@ -48,7 +50,7 @@ jobs:
 
       - name: Fetch installer
         env:
-          OPENTMD_CLI_ROOT: ${{ github.workspace }}/.opentmd-cli
+          OPENTMD_SRC_ROOT: ${{ github.workspace }}/.opentmd-src
         run: ./scripts/fetch-install.sh
 
       - name: Install & build docs site

@@ -3,7 +3,7 @@
 ## 目录布局
 
 ```text
-opentmd-cli/
+opentmd/
 ├── cmd/opentmd/              # CLI 入口（Cobra）
 │   ├── main.go               # 根命令、login、config
 │   ├── daemon.go             # daemon 子命令
@@ -72,15 +72,18 @@ opentmd-cli/
 ├── extensions/vscode-opentmd/ # VS Code 扩展
 ├── docker/                   # Docker 镜像
 ├── scripts/                  # install / build / deploy / uninstall
-├── docs/                     # 文档中心
-│   ├── user-guide/           # 用户指南
-│   ├── architecture/         # 架构设计
-│   ├── development/          # 开发指南
-│   └── atomcode/             # AtomCode 参考实现
+├── docs/                     # 内部资料（PRD / roadmap / AtomCode 解读）
+│   ├── prd/                  # 产品需求（历史）
+│   ├── atomcode/             # AtomCode 参考实现
+│   └── roadmap.md            # 任务与进度
 ├── opentmd                   # 仓库内快捷启动脚本
 ├── go.mod
 └── LICENSE
 ```
+
+> 对外文档不在本仓库：`opentmd-docs` 仓库（本地同级目录 `../opentmd-docs`）
+> 包含 `getting-started/`、`guides/`、`reference/`、`architecture/`、`contributing/`
+> 与 `site/`。本仓库 `docs/` 只保留内部资料。
 
 ## 依赖关系
 

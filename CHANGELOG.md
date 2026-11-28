@@ -4,22 +4,27 @@
 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
 CLI 的版本变更不在此文件记录，请查看
-[opentmd-cli CHANGELOG](https://github.com/opentmd/opentmd-cli/blob/master/CHANGELOG.md)。
+[opentmd CHANGELOG](https://github.com/opentmd/opentmd/blob/main/CHANGELOG.md)。
 
 ## [Unreleased]
 
 ### Added
 
+- 新增快速上手、升级、常用工作流、故障排查、FAQ、环境变量、术语表与贡献概览页面。
 - 文档质量工具链：markdownlint、根目录 `npm run lint` / `check` 脚本与
   EditorConfig；构建产物的本地链接校验 `npm run lint:site`。
 - 开源协作文件：贡献指南、行为准则、安全政策、支持说明、Issue 与 PR 模板。
-- 文档风格指南 `development/style-guide.md`，并登记到站点导航。
+- 文档风格指南 `contributing/style-guide.md`，并登记到站点导航。
 - 站点构建输出 `llms.txt` 与 `llms-full.txt`，便于大模型消费文档。
 - 每周外部链接检查与 Dependabot 依赖更新。
 
 ### Changed
 
-- README 增加协作入口、质量校验命令与站点产物说明。
+- 文档目录重整为「快速开始 / 使用指南 / 参考 / 核心架构 / 集成与运行时 / 贡献指南」，
+  原有页面 slug 与线上 URL 保持不变。
+- CLI 仓库与默认分支统一为 `opentmd/opentmd`、`main`；站点导航、README、CI 路径与
+  源链接同步更新。
+- README 重写为文档入口页，增加按任务组织的导航、质量命令与社区入口。
 - CI 增加 Markdown lint 任务，Pages 部署校验 `llms.txt` 产物。
 
 ### Fixed

@@ -91,5 +91,6 @@ npm run serve
 构建产物还包括 `sitemap.xml`、`robots.txt`、`404.html`、`search-index.zh.json`、
 `.well-known/security.txt` 与 `zh/*.html`。
 
-修改仓库根目录的 `README.md`、`user-guide/`、`architecture/`、`development/`
+修改仓库根目录的 `README.md`、`getting-started/`、`guides/`、`reference/`、
+`architecture/`、`contributing/`
 后推送即可更新线上文档；无需手动提交 `site/dist/`。

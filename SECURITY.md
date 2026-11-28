@@ -6,7 +6,7 @@
 |------|----------|
 | 文档站（<https://www.opentmd.com>） | 当前 `main` 分支部署版本 |
 | 本仓库的构建脚本与 CI | 当前 `main` 分支 |
-| OpenTMD CLI | 见 [opentmd-cli 安全政策][cli-security] |
+| OpenTMD CLI | 见 [opentmd 安全政策][cli-security] |
 
 ## 报告漏洞
 
@@ -14,7 +14,7 @@
 
 优先使用 GitHub 的私密漏洞报告：
 
-- CLI 与运行时：<https://github.com/opentmd/opentmd-cli/security/advisories/new>
+- CLI 与运行时：<https://github.com/opentmd/opentmd/security/advisories/new>
 - 文档站与本仓库：联系仓库维护者，或通过 [GitHub 组织主页][org] 所列渠道私下联系
 
 报告中请尽量包含：
@@ -41,5 +41,5 @@
 在遵守本政策、不侵犯他人隐私、不破坏数据与服务可用性的前提下，出于善意进行的
 安全研究不会被追究。请仅测试你拥有或已获授权的系统。
 
-[cli-security]: https://github.com/opentmd/opentmd-cli/blob/master/SECURITY.md
+[cli-security]: https://github.com/opentmd/opentmd/blob/main/SECURITY.md
 [org]: https://github.com/opentmd

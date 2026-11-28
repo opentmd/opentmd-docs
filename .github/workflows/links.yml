@@ -32,9 +32,11 @@ jobs:
             SECURITY.md
             SUPPORT.md
             CHANGELOG.md
-            'user-guide/**/*.md'
+            'getting-started/**/*.md'
+            'guides/**/*.md'
+            'reference/**/*.md'
             'architecture/**/*.md'
-            'development/**/*.md'
+            'contributing/**/*.md'
             'site/*.md'
           fail: true
         env:

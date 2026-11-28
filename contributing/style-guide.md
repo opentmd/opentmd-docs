@@ -5,8 +5,8 @@
 
 ## 适用范围
 
-适用于本仓库的全部 Markdown：`README.md`、`user-guide/`、`architecture/`、
-`development/`，以及 Issue / PR 模板。产品代码仓库的文档不在本仓库范围，但建议
+适用于本仓库的全部 Markdown：`README.md`、`getting-started/`、`guides/`、
+`reference/`、`architecture/`、`contributing/`，以及 Issue / PR 模板。产品代码仓库的文档不在本仓库范围，但建议
 保持相同的术语与语气。
 
 ## 文件与导航
@@ -15,13 +15,13 @@
 - 一个文件讲清一个主题；超过约 300 行时考虑拆分，并在页面顶部给出导航。
 - 新增页面必须在 `site/nav.json` 的 `groups[].items` 注册 `slug`、`title`、`src`。
   未注册的页面不会出现在站点上，`npm run lint` 也会失败。
-- 导航顺序按读者的任务组织：安装 → 卸载 → 使用 → 命令 → 配置；架构与开发文档
-  按“先总览、后细节”排列。
+- 导航顺序按读者的任务组织：快速开始 → 使用指南 → 参考 → 架构 → 贡献；
+  架构与贡献文档按“先总览、后细节”排列。
 - 页面之间用相对链接互相引用，避免重复大段内容。
 
 ## 页面结构
 
-用户指南按“任务”组织，推荐顺序：
+使用指南（`getting-started/`、`guides/`）按“任务”组织，推荐顺序：
 
 1. H1 标题（名词短语，例如“安装指南”）。
 2. 一段导语：解决什么问题、适用于谁、不适用于什么情况。
@@ -61,7 +61,7 @@
 | 产品与站点品牌 | OpenTMD | 正文统一使用简称 |
 | 完整项目名 | OpenTMD-Cli | 仅用于仓库标题、正式名称等场合 |
 | 可执行文件与命令 | `opentmd` | 始终使用反引号 |
-| 源码仓库 | `opentmd-cli` | 不要写成 `opentmd_cli` |
+| 源码仓库 | `opentmd/opentmd` | 代码、Issue 与 Release |
 | 文档仓库 | `opentmd-docs` | 本仓库 |
 | 配置目录 | `~/.opentmd/` | 用户级；项目级为 `<project>/.opentmd/` |
 
@@ -105,7 +105,7 @@
 
 ## 链接
 
-- 仓库内链接使用相对路径并保留 `.md` 后缀，例如 `[配置指南](../user-guide/configuration.md)`。
+- 仓库内链接使用相对路径并保留 `.md` 后缀，例如 `[配置指南](../guides/configuration.md)`。
 - 链接文字要说明目标，不要使用“点击这里”“见此”。
 - 外部链接优先使用官方文档；不要链接到需要登录的私有页面。
 - 不要使用裸 URL；写成 Markdown 链接或 `<https://example.com>`。

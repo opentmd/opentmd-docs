@@ -1,14 +1,21 @@
 # 配置指南
 
+本文说明 `~/.opentmd/config.toml` 的字段、Provider 预设、LSP、权限与网络设置。
+所有示例都可以直接复制；修改后可在 TUI 内用 `/reload` 热重载。
+
 ## 配置文件
 
 路径: `~/.opentmd/config.toml`（首次运行自动创建）
 
 配置优先级（从高到低）：
 
-1. 命令行标志：`--provider` / `--model` / `-C`
-2. 环境变量：`DEEPSEEK_API_KEY` 等（仅覆盖 API Key，且不回写）
+1. 命令行标志：`--provider` / `--model` / `-C`（仅当前进程）
+2. 运行时环境变量：`OPENTMD_*` 覆盖对应行为（如通道、信任、TUI 模式）
 3. `~/.opentmd/config.toml`
+4. 内置默认值
+
+Provider API Key 是例外：`config.toml` 中已有值优先，`DEEPSEEK_API_KEY` 等环境变量只在
+配置为空时补位，并且**不会**写回配置文件。
 
 修改后可在 TUI 内 `/reload` 热重载，无需重启。
 
@@ -135,7 +142,7 @@ opentmd login --oauth             # OAuth（即将上线）
 | `default.provider` | 默认 Provider | deepseek |
 | `default.model` | 默认模型 | deepseek-chat |
 | `providers.<name>.base_url` | Provider 端点（OpenAI 兼容） | 见预设 |
-| `providers.<name>.api_key` | Provider API Key；环境变量优先且不回写 | 空 |
+| `providers.<name>.api_key` | Provider API Key；配置文件优先，环境变量仅补位且不回写 | 空 |
 | `session.persist` | 会话持久化 | true |
 | `tui.theme` | 界面主题（`dark` / `light`） | dark |
 | `tui.stream` | 流式输出 | true |
@@ -227,7 +234,8 @@ Hooks 子进程会收到以下变量，Hook 脚本可直接读取：
 
 完整 payload 同时通过 stdin 传入，详见 [架构 — Hooks](../architecture/hooks.md)。
 
-`opentmd config test` 可探测当前 provider 的端点、Key、模型与 `/v1` 路径。
+`opentmd config test` 可探测当前 provider 的端点、Key、模型与 `/v1` 路径。完整环境变量
+列表见 [环境变量](../reference/environment-variables.md)。
 
 ## 项目指令（OPENTMD.md）
 
@@ -243,4 +251,11 @@ Hooks 子进程会收到以下变量，Hook 脚本可直接读取：
 
 ## 数据目录
 
-`~/.opentmd/` 结构见 [项目结构 — 配置与数据目录](../development/project-structure.md#配置与数据目录)。
+`~/.opentmd/` 结构见 [项目结构 — 配置与数据目录](../contributing/project-structure.md#配置与数据目录)。
+
+## 下一步
+
+- [日常使用](usage.md)：TUI、Headless、记忆与压缩
+- [环境变量](../reference/environment-variables.md)：完整变量与优先级
+- [故障排查](troubleshooting.md#provider-或模型报错)：Provider 与模型错误
+- [权限模型](../architecture/permission.md)：allow / deny 规则的匹配方式

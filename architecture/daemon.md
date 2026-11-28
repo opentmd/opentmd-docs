@@ -68,7 +68,7 @@ docker run -d --name opentmd-daemon \
 curl http://localhost:13456/health
 ```
 
-详情见 [Docker 部署文档](https://github.com/opentmd/opentmd-cli/blob/master/docker/README.md)（源码仓库）。
+详情见 [Docker 部署文档](https://github.com/opentmd/opentmd/blob/main/docker/README.md)（源码仓库）。
 
 ## 线格式契约
 

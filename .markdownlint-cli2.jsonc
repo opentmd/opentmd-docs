@@ -6,7 +6,7 @@
     "node_modules/**",
     "site/node_modules/**",
     "site/dist/**",
-    ".opentmd-cli/**"
+    ".opentmd-src/**"
   ],
   "config": {
     // Chinese technical prose and wide parameter tables legitimately exceed
@@ -14,6 +14,8 @@
     "MD013": false,
     // Repeated headings are fine in different sections (e.g. "示例").
     "MD024": { "siblings_only": true },
+    // Numbered procedures read better as 1, 2, 3 than 1, 1, 1.
+    "MD029": { "style": "ordered" },
     // Allow semantic HTML that the static site renders safely.
     "MD033": {
       "allowed_elements": ["br", "details", "img", "kbd", "sub", "summary", "sup"]

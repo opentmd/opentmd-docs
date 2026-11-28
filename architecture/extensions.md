@@ -82,10 +82,10 @@ Spec 与 Rules 的区别：Rules 是「约束」，按目录层级累积；Spec 
 
 ## 与 TUI 的关系
 
-这些能力全部通过 `/` 命令暴露（见 [命令参考](../user-guide/commands.md)），实现集中在
+这些能力全部通过 `/` 命令暴露（见 [命令参考](../reference/commands.md)），实现集中在
 `internal/tui/commands_extra.go`：
 
 - `handleExtraSlash` 是二级命令分发器，在 `handleSlash` 里先于主 `switch` 调用。
 - 需要异步的命令（`/team`、`/upgrade`）返回 `tea.Cmd`，结果通过 `noticeMsg` 回到会话记录。
 - 命令名同时登记在 `internal/tui/slash.go` 的 `slashCommands` 与 `/help` 文本中，
-  新增命令时三处必须同步（另加 `docs/user-guide/commands.md`）。
+  新增命令时三处必须同步（另加 `reference/commands.md`）。

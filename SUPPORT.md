@@ -6,16 +6,16 @@
 |------|------|
 | 文档错误、过时或难以理解 | [提交文档问题][doc-issue] |
 | 希望新增或重写某篇文档 | [提交文档需求][doc-request] |
-| CLI 安装、命令行为、模型或 Provider 问题 | [opentmd-cli Issues][cli-issues] |
+| CLI 安装、命令行为、模型或 Provider 问题 | [opentmd Issues][cli-issues] |
 | 安全漏洞 | [安全政策](SECURITY.md)（请勿公开披露） |
 | 文档站构建、样式或 CI | [提交文档问题][doc-issue]，并选择“站点/工具链” |
 
 提问前请先搜索已有 Issue，并阅读相关文档：
 
-- [安装指南](user-guide/installation.md)
-- [使用指南](user-guide/usage.md)
-- [命令参考](user-guide/commands.md)
-- [配置指南](user-guide/configuration.md)
+- [安装指南](getting-started/installation.md)
+- [使用指南](guides/usage.md)
+- [命令参考](reference/commands.md)
+- [配置指南](guides/configuration.md)
 
 ## 提问时请提供
 
@@ -31,4 +31,4 @@
 
 [doc-issue]: https://github.com/opentmd/opentmd-docs/issues/new?template=doc_issue.yml
 [doc-request]: https://github.com/opentmd/opentmd-docs/issues/new?template=doc_request.yml
-[cli-issues]: https://github.com/opentmd/opentmd-cli/issues
+[cli-issues]: https://github.com/opentmd/opentmd/issues

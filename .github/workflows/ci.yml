@@ -40,8 +40,8 @@ jobs:
       # Needed for scripts/install.sh (served as /install.sh).
       - uses: actions/checkout@v4
         with:
-          repository: opentmd/opentmd-cli
-          path: .opentmd-cli
+          repository: opentmd/opentmd
+          path: .opentmd-src
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -55,7 +55,7 @@ jobs:
 
       - name: Fetch installer
         env:
-          OPENTMD_CLI_ROOT: ${{ github.workspace }}/.opentmd-cli
+          OPENTMD_SRC_ROOT: ${{ github.workspace }}/.opentmd-src
         run: ./scripts/fetch-install.sh
 
       - name: Build docs site

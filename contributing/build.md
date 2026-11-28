@@ -115,11 +115,15 @@ ls -lh dist/
 
 ## 文档站点
 
+文档站位于独立仓库 `opentmd-docs`（本地同级目录 `../opentmd-docs`）：
+
 ```bash
-cd docs/site && npm install && npm run build && npm run serve
+cd ../opentmd-docs && npm ci && npm --prefix site ci
+npm run check && npm run serve
 ```
 
-线上地址：[www.opentmd.com](https://www.opentmd.com) · 配置见 [docs/site/DNS.md](https://github.com/opentmd/opentmd-cli/blob/master/docs/site/DNS.md)
+线上地址：[www.opentmd.com](https://www.opentmd.com) · 配置见
+[site/DNS.md](https://github.com/opentmd/opentmd-docs/blob/main/site/DNS.md)
 
 ## 测试
 

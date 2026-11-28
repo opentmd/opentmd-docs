@@ -4,8 +4,8 @@
 （提供 `step` / `ok` / `warn` / `note` / `die`、错误栈、镜像源开关）。
 
 ```bash
-git clone https://github.com/opentmd/opentmd-cli.git
-cd opentmd-cli
+git clone https://github.com/opentmd/opentmd.git
+cd opentmd
 ./scripts/<name>.sh --help     # 所有脚本都支持 --help
 ```
 
@@ -20,7 +20,7 @@ cd opentmd-cli
 | `check-version.sh` | 企业级版本门禁（VERSION ↔ CHANGELOG ↔ tag） | 开发者 / CI |
 | `release.sh` | bump / tag / check 版本发布辅助 | 开发者 |
 | `sync-to-tdc.sh` | 将本仓库（排除 `.git`）镜像同步到 `~/Desktop/TDC/opentmd` | 开发者 |
-| `check-docs-links.sh` | 校验文档相对链接可达、且 `docs/site/nav.json` 覆盖全部用户/架构/开发文档 | 开发者 / CI |
+| `check-docs-links.sh` | 校验本仓库内部文档相对链接可达；对外文档与站点导航由 `opentmd-docs` 仓库检查 | 开发者 / CI |
 | `deploy-local.sh` | 构建并原子替换 PATH 中的 `opentmd` | 开发者 |
 | `run-local.sh` | 仓库内快捷启动（源码比产物新时自动重建） | 开发者 |
 | `setup-mirror.sh` | 持久化国内 Go/npm 镜像配置 | 开发者（国内网络） |
@@ -32,7 +32,7 @@ cd opentmd-cli
 
 ```bash
 # 一键安装（推荐）
-curl -fsSL https://raw.githubusercontent.com/opentmd/opentmd-cli/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/opentmd/opentmd/main/scripts/install.sh | bash
 
 # 仓库内安装（自动跳过下载失败，回退源码编译）
 ./scripts/install.sh
@@ -55,7 +55,7 @@ curl -fsSL https://raw.githubusercontent.com/opentmd/opentmd-cli/master/scripts/
 - 向 `~/.bashrc` / `~/.zshrc` 追加带标记的 PATH 行（`OPENTMD_NO_PATH_EDIT=1` 跳过）
 - 安装后执行 `opentmd --version` 自检
 
-环境变量见 [安装指南 — 环境变量](../user-guide/installation.md#环境变量)。
+环境变量见 [环境变量参考](../reference/environment-variables.md)。
 
 ## uninstall.sh
 
@@ -66,7 +66,7 @@ curl -fsSL https://raw.githubusercontent.com/opentmd/opentmd-cli/master/scripts/
 ./scripts/uninstall.sh --keep-data --yes  # 只删二进制与 PATH
 ```
 
-分组语义、备份策略与 shell rc 回滚细节见 [卸载指南](../user-guide/uninstall.md)。
+分组语义、备份策略与 shell rc 回滚细节见 [卸载指南](../getting-started/uninstall.md)。
 
 > 非交互环境（管道、CI）下若未给 `--yes` / `--purge` / `--keep-data`，脚本会以退出码 `2` 拒绝执行，
 > 避免误删。退出码：`0` 成功、`1` 用户中止、`2` 参数或环境错误。

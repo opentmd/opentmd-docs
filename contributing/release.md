@@ -114,14 +114,14 @@ opentmd --version
 
 ```bash
 # curl（无需 Node.js）
-curl -fsSL https://raw.githubusercontent.com/opentmd/opentmd-cli/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/opentmd/opentmd/main/scripts/install.sh | bash
 
 # npm（需 Node.js ≥ 18）
 npm install -g @opentmd/cli
 
 # 源码
-git clone https://github.com/opentmd/opentmd-cli.git
-cd opentmd-cli && ./scripts/install.sh
+git clone https://github.com/opentmd/opentmd.git
+cd opentmd && ./scripts/install.sh
 ```
 
 ## 版本号约定

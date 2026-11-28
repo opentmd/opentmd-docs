@@ -117,7 +117,7 @@ evs := c.DrainEvents()
 | 包内调用方 | ⬜ 无导入方 |
 | 测试（`tests/internal/dap/`） | ⬜ 缺失；建议用 `net.Pipe` + `Frame` 覆盖关联、超时、超大帧、反向请求 |
 | 权限与 plan 模式 | ⬜ 接线时需在 `internal/permission` 归类为**状态变更/需审批**，plan 模式下禁用 |
-| 文档（user-guide 命令或工具表） | ⬜ 接线完成后再补 |
+| 文档（命令参考或工具表） | ⬜ 接线完成后再补 |
 
 接线的推荐路径（与现有约定一致）：
 
@@ -125,7 +125,7 @@ evs := c.DrainEvents()
    在 `internal/tool` 注册（参考 `internal/tool/registry.go` 现有工具与
    `.opentmd/skills/add-tool` 模板；模板不在文档站点里，按仓库路径查看）。
 2. 测试实体放 `tests/internal/dap/`、`tests/internal/tool/`，包目录只留符号链接。
-3. 同步 `docs/architecture/tools.md`、`README.md` 工具表与 `docs/user-guide/commands.md`。
+3. 同步 `architecture/tools.md`、`README.md` 工具表与 `reference/commands.md`。
 4. 明确适配器从哪读（`[debug] adapter` 配置或 `OPENTMD_DAP_*` 环境变量），
    并防止把任意命令交由模型随意执行。
 

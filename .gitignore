@@ -8,8 +8,8 @@ site/dist/
 # Link checker cache
 .lycheecache
 
-# Installer fetched from opentmd-cli at build time
+# Installer fetched from opentmd/opentmd at build time
 scripts/install.sh
 
 # CI checkout of the CLI repo (only on CI runners)
-/.opentmd-cli/
+/.opentmd-src/

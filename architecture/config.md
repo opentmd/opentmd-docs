@@ -53,7 +53,7 @@ default_workdir = ""
 completed = false
 ```
 
-> 完整字段、默认值与 `[lsp.*]` 见 [配置指南 — 配置项说明](../user-guide/configuration.md#配置项说明)。
+> 完整字段、默认值与 `[lsp.*]` 见 [配置指南 — 配置项说明](../guides/configuration.md#配置项说明)。
 
 ## 核心类型
 

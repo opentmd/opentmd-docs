@@ -1,4 +1,8 @@
-# 使用指南
+# 日常使用
+
+本文介绍 TUI、Headless、记忆、压缩与 Skills / Agents / Rules 的日常用法。第一次使用
+请先完成[快速上手](../getting-started/quickstart.md)；按任务组织的示例见
+[常用工作流](workflows.md)。
 
 ## 交互模式 (TUI)
 
@@ -103,12 +107,12 @@ cd your-project && opentmd
 | `/recall <关键词>` | 在已保存会话中检索命中消息（最多 15 条） |
 | `/architecture [depth]` | 仓库结构概览：语言构成、清单文件、入口点与目录树（默认深度 2） |
 
-> 完整清单（含每个命令的参数与别名）见 [命令参考 — TUI 斜杠命令](commands.md#tui-斜杠命令)。
+> 完整清单（含每个命令的参数与别名）见 [命令参考 — TUI 斜杠命令](../reference/commands.md#tui-斜杠命令)。
 
 常用别名：`/new`→`/session`、`/usage`→`/cost`、`/q`→`/quit`、`/reasoning`→`/effort`、
 `/autonomy`·`/auto`→`/auto-run`、`/transcript`→`/save`、`/name`→`/rename`、
 `/app`·`/desktop`→`/webui`、`/sync`→`/reload`、`/setup`→`/onboarding`。完整对照见
-[命令参考](commands.md#命令别名)。
+[命令参考](../reference/commands.md#命令别名)。
 
 输入 `@` 可补全项目文件路径；输入 `/` 触发斜杠命令补全菜单。
 
@@ -191,7 +195,7 @@ opentmd -y -p "运行全量测试"          # Headless，无任何提示
 - TUI 状态栏显示红色 `⚠ BYPASS` 徽章
 - 隐含 `--trust`，自动信任当前工作目录
 
-> ⚠️ **警告**：该模式不拦截任何操作，仅在您信任流水线和代理内置安全约束的环境中使用。
+> ⚠️ **警告**：该模式不拦截任何操作，仅在你信任流水线和代理内置安全约束的环境中使用。
 
 ## Headless 模式（CI / 脚本）
 
@@ -205,7 +209,7 @@ opentmd -c -p "继续上次的任务"
 
 ## Agent 工具
 
-Agent 自动循环调用工具直至任务完成。完整列表见 [项目 README — Agent 工具](https://github.com/opentmd/opentmd-cli/blob/master/README.md#agent-工具)。
+Agent 自动循环调用工具直至任务完成。完整列表见 [工具系统 — 内置工具清单](../architecture/tools.md#内置工具清单)，以及 [opentmd/opentmd README](https://github.com/opentmd/opentmd/blob/main/README.md#agent-工具)。
 
 典型工作流：`read/grep/glob` → `edit/write` → `bash`（测试）→ 验证 → 回复。
 
@@ -239,11 +243,17 @@ Agent 自动循环调用工具直至任务完成。完整列表见 [项目 READM
 
 保留最近 6 条消息，旧消息合并为 `[Previous conversation summary]` 注入会话。详见 [架构 — 对话压缩](../architecture/compaction.md)。
 
-## 配置查看
+## 配置与版本
 
 ```bash
-opentmd config
+opentmd config          # 当前 Provider、模型与配置路径
+opentmd config test     # 探测端点与 API Key
+opentmd --version
+opentmd upgrade --check # 检查新版本
 ```
+
+TUI 内也可以用 `/upgrade` 检查或安装新版本。配置字段见 [配置指南](configuration.md)，
+升级与回滚见 [升级指南](../getting-started/upgrade.md)。
 
 ## Skills / Agents / Rules
 
@@ -294,3 +304,10 @@ disabled: true       # 可选：禁用（也可用于覆盖上级/全局的同�
 ```
 
 所有启用的 Rules 每轮注入系统提示（位于项目指令之后，单文件上限 64 KiB，总计 256 KiB）。`/rules` 列出，`/rules <name>` 查看全文。
+
+## 下一步
+
+- [常用工作流](workflows.md)：代码审查、测试修复、重构、CI 与 IDE
+- [配置指南](configuration.md)：Provider、LSP、代理与权限
+- [故障排查](troubleshooting.md)：常见错误与诊断命令
+- [命令参考](../reference/commands.md)：全部 CLI 与 TUI 命令

@@ -1,20 +1,20 @@
 # OpenTMD 文档站点
 
-GitHub Pages 静态站点：源文件为本仓库根目录的 `README.md`、`user-guide/`、
-`architecture/`、`development/`，构建输出到 `site/dist/`。
+GitHub Pages 静态站点：源文件为本仓库根目录的 `README.md`、`getting-started/`、
+`guides/`、`reference/`、`architecture/`、`contributing/`，构建输出到 `site/dist/`。
 零运行时依赖（仅构建期使用 `marked`），无外部 CDN、无分析脚本。
 
 ## 本地开发
 
 ```bash
 cd site
-../scripts/fetch-install.sh   # 从 opentmd-cli 获取 install.sh
+../scripts/fetch-install.sh   # 从 opentmd/opentmd 获取 install.sh
 npm ci
 npm run build
 npm run serve   # http://localhost:4173
 ```
 
-Node.js **18+**。`OPENTMD_CLI_ROOT=/path/to/opentmd` 可让 `fetch-install.sh`
+Node.js **18+**。`OPENTMD_SRC_ROOT=/path/to/opentmd` 可让 `fetch-install.sh`
 直接使用本地 CLI 仓库，避免联网。
 
 ## 产出
@@ -30,7 +30,7 @@ Node.js **18+**。`OPENTMD_CLI_ROOT=/path/to/opentmd` 可让 `fetch-install.sh`
 | `dist/sitemap.xml` | 全站 sitemap（含 lastmod） |
 | `dist/robots.txt` | 允许抓取并指向 sitemap |
 | `dist/404.html` | 品牌化 404 |
-| `dist/install.sh` | 一键安装脚本（来自 `opentmd-cli`，见 `scripts/fetch-install.sh`） |
+| `dist/install.sh` | 一键安装脚本（来自 `opentmd/opentmd`，见 `scripts/fetch-install.sh`） |
 | `dist/.well-known/security.txt` | 安全联系与研究政策 |
 | `dist/CNAME` | `www.opentmd.com`（单域名，GitHub Pages 要求一行） |
 
@@ -64,8 +64,8 @@ site/
 └── dist/             # 构建产物（不提交）
 ```
 
-文档源位于仓库根目录：`README.md`（文档首页）、`user-guide/`、`architecture/`、
-`development/`。
+文档源位于仓库根目录：`README.md`（文档首页）、`getting-started/`、`guides/`、
+`reference/`、`architecture/`、`contributing/`。
 
 ## 添加/修改文档
 
@@ -84,7 +84,7 @@ site/
 
 推送到 `main` 且文档或站点文件变化时，`.github/workflows/pages.yml`：
 
-1. 检出本仓库与 `opentmd/opentmd-cli`（获取 `install.sh`）
+1. 检出本仓库与 `opentmd/opentmd`（获取 `install.sh`）
 2. `actions/configure-pages`
 3. `scripts/fetch-install.sh && npm ci && npm run build`
 4. 校验关键产物存在
