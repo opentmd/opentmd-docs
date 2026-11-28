@@ -1,0 +1,43 @@
+name: Docs CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    name: Links & build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Needed for scripts/install.sh (served as /install.sh).
+      - uses: actions/checkout@v4
+        with:
+          repository: opentmd/opentmd-cli
+          path: .opentmd-cli
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Check docs links
+        run: ./scripts/check-docs-links.sh
+
+      - name: Fetch installer
+        env:
+          OPENTMD_CLI_ROOT: ${{ github.workspace }}/.opentmd-cli
+        run: ./scripts/fetch-install.sh
+
+      - name: Build docs site
+        working-directory: site
+        run: |
+          npm ci 2>/dev/null || npm install
+          npm run build
