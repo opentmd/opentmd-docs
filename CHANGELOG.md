@@ -13,6 +13,8 @@ CLI 的版本变更不在此文件记录，请查看
 - 新增快速上手、升级、常用工作流、故障排查、FAQ、环境变量、术语表与贡献概览页面。
 - 专业设计系统：设计令牌、系统/浅色/深色三态主题、统一排版与布局、
   GitHub alert 提示框样式，以及 `contributing/design-system.md` 视觉规范。
+- 文档首页改为任务导向布局：Hero、三步开始、按目标浏览、分组卡片与社区入口；
+  README 继续作为 GitHub 仓库入口。
 - 文档质量工具链：markdownlint、根目录 `npm run lint` / `check` 脚本与
   EditorConfig；构建产物的本地链接校验 `npm run lint:site`。
 - 开源协作文件：贡献指南、行为准则、安全政策、支持说明、Issue 与 PR 模板。

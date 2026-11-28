@@ -17,7 +17,7 @@
           "slug": "index",
           "title": "文档首页",
           "src": "README.md",
-          "description": "OpenTMD 文档中心与快速导航"
+          "description": "OpenTMD 文档：快速开始、使用指南、参考、架构与贡献指南"
         },
         {
           "slug": "quickstart",
@@ -43,7 +43,8 @@
           "src": "getting-started/uninstall.md",
           "description": "分组卸载、配置清理、备份与回滚"
         }
-      ]
+      ],
+      "description": "第一次安装、配置与验证"
     },
     {
       "id": "guides",
@@ -79,7 +80,8 @@
           "src": "guides/faq.md",
           "description": "费用、隐私、离线、多项目与平台支持"
         }
-      ]
+      ],
+      "description": "日常任务、配置、工作流与排障"
     },
     {
       "id": "reference",
@@ -103,7 +105,8 @@
           "src": "reference/glossary.md",
           "description": "Agent、Session、Turn、Tool、MCP、LSP 等术语"
         }
-      ]
+      ],
+      "description": "命令、环境变量与术语速查"
     },
     {
       "id": "architecture-core",
@@ -187,7 +190,8 @@
           "src": "architecture/hooks.md",
           "description": "PreToolUse / PostToolUse / UserPromptSubmit 钩子"
         }
-      ]
+      ],
+      "description": "Agent、工具、会话与安全模型"
     },
     {
       "id": "architecture-integrations",
@@ -271,7 +275,8 @@
           "src": "architecture/telemetry.md",
           "description": "可选匿名遥测：默认关闭、脱敏、本地队列"
         }
-      ]
+      ],
+      "description": "MCP、LSP、Daemon、WebUI 与扩展"
     },
     {
       "id": "contributing",
@@ -331,7 +336,8 @@
           "src": "contributing/style-guide.md",
           "description": "写作规范、术语表、示例与审阅清单"
         }
-      ]
+      ],
+      "description": "构建、测试、发布与文档规范"
     }
   ]
 }

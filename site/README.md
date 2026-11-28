@@ -22,7 +22,7 @@ Node.js **18+**。`OPENTMD_SRC_ROOT=/path/to/opentmd` 可让 `fetch-install.sh`
 | 文件 | 说明 |
 |---|---|
 | `dist/index.html` | 产品落地页（hero / 能力 / 快速开始 / 前端 / 页脚） |
-| `dist/zh/*.html` | 文档页面（按 `nav.json` 生成） |
+| `dist/zh/*.html` | 文档页面（按 `nav.json` 生成；首页为任务导向布局） |
 | `dist/assets/` | CSS / JS / favicon / social card |
 | `dist/search-index.zh.json` | 客户端搜索索引（标题、分组、正文、标题锚点） |
 | `dist/llms.txt` | 面向大模型的文档索引（[llms.txt](https://llmstxt.org) 约定） |
@@ -68,8 +68,9 @@ site/
 └── dist/             # 构建产物（不提交）
 ```
 
-文档源位于仓库根目录：`README.md`（文档首页）、`getting-started/`、`guides/`、
-`reference/`、`architecture/`、`contributing/`。
+文档源位于仓库根目录：`README.md`（GitHub 仓库入口）、`getting-started/`、
+`guides/`、`reference/`、`architecture/`、`contributing/`。站点首页由
+`build.mjs` 根据 `nav.json` 的分组、标题与描述生成。
 
 ## 添加/修改文档
 

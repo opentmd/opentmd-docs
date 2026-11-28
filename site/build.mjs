@@ -5,6 +5,7 @@
  *
  * Output: site/dist/
  *   index.html             landing page
+ *   zh/index.html          generated docs home (hero, quick start, cards)
  *   zh/*.html              documentation pages
  *   assets/*               CSS / JS / images
  *   404.html robots.txt sitemap.xml
@@ -282,16 +283,156 @@ function renderBreadcrumb(item) {
   return `<nav class="breadcrumb" aria-label="面包屑"><a href="./index.html">文档</a><span aria-hidden="true">/</span><span>${escapeHtml(item.group)}</span><span aria-hidden="true">/</span><b>${escapeHtml(item.title)}</b></nav>`;
 }
 
-function renderHomeHero() {
-  return `<section class="doc-home-hero" aria-label="文档首页">
+const HOME_BY_SLUG = new Map(ITEMS.map((item) => [item.slug, item]));
+
+const HOME_PATHS = [
+  {
+    n: '01',
+    title: '第一次使用',
+    desc: '安装、配置 Provider，完成第一次会话。',
+    links: ['quickstart', 'installation', 'upgrade', 'uninstall'],
+  },
+  {
+    n: '02',
+    title: '完成日常任务',
+    desc: '代码审查、测试修复、重构、配置与排障。',
+    links: ['workflows', 'usage', 'configuration', 'troubleshooting'],
+  },
+  {
+    n: '03',
+    title: '理解与扩展',
+    desc: '架构、命令、环境变量与 MCP / LSP 集成。',
+    links: ['overview', 'commands', 'environment-variables', 'mcp'],
+  },
+];
+
+const HOME_STEPS = [
+  {
+    n: '01',
+    title: '安装',
+    code: 'curl -fsSL \\\n  https://www.opentmd.com/install.sh \\\n  | bash',
+    desc: 'Linux / macOS 一键安装；Windows 使用 npm 或源码编译。',
+    link: 'installation',
+    linkLabel: '安装选项',
+  },
+  {
+    n: '02',
+    title: '配置模型',
+    code: 'opentmd login',
+    desc: '选择 Provider 并保存 API Key。',
+    link: 'quickstart',
+    linkLabel: '配置说明',
+  },
+  {
+    n: '03',
+    title: '开始工作',
+    code: 'cd your-project && opentmd',
+    desc: '在项目目录启动 TUI。',
+    link: 'usage',
+    linkLabel: '日常使用',
+  },
+];
+
+const HOME_GROUP_FEATURED = {
+  start: ['quickstart', 'installation', 'upgrade', 'uninstall'],
+  guides: ['usage', 'configuration', 'workflows', 'troubleshooting'],
+  reference: ['commands', 'environment-variables', 'glossary'],
+  'architecture-core': ['overview', 'agent', 'tools', 'permission'],
+  'architecture-integrations': ['mcp', 'lsp', 'daemon', 'webui'],
+  contributing: ['contributing', 'build', 'testing', 'style-guide'],
+};
+
+function homeLink(slug, label) {
+  const item = HOME_BY_SLUG.get(slug);
+  if (!item) return '';
+  return `<li><a href="./${item.slug}.html">${escapeHtml(label || item.title)}</a></li>`;
+}
+
+function renderDocsHome() {
+  const pageCount = ITEMS.length;
+  const steps = HOME_STEPS.map(
+    (step) => `<article class="home-step">
+      <span class="home-step-n">${step.n}</span>
+      <h3>${escapeHtml(step.title)}</h3>
+      <code class="home-code" tabindex="0">${escapeHtml(step.code)}</code>
+      <p>${escapeHtml(step.desc)}</p>
+      <a class="home-step-link" href="./${step.link}.html">${escapeHtml(step.linkLabel)} →</a>
+    </article>`,
+  ).join('\n');
+
+  const paths = HOME_PATHS.map(
+    (path) => `<article class="home-path">
+      <span class="home-path-kicker">${path.n}</span>
+      <h3>${escapeHtml(path.title)}</h3>
+      <p>${escapeHtml(path.desc)}</p>
+      <ul>${path.links.map((slug) => homeLink(slug)).join('')}</ul>
+    </article>`,
+  ).join('\n');
+
+  const groups = nav.groups
+    .map((group) => {
+      const featured = HOME_GROUP_FEATURED[group.id] || group.items.slice(0, 4).map((i) => i.slug);
+      return `<article class="home-group">
+        <div class="home-group-head"><h3>${escapeHtml(group.title)}</h3><span class="home-group-count">${group.items.length} 篇</span></div>
+        <p>${escapeHtml(group.description || '')}</p>
+        <ul>${featured.map((slug) => homeLink(slug)).join('')}</ul>
+      </article>`;
+    })
+    .join('\n');
+
+  return `<section class="doc-home-hero" aria-labelledby="home-title">
   <div class="home-eyebrow">OPEN SOURCE · GO · MIT</div>
-  <h1>OpenTMD 文档</h1>
-  <p>安装与配置、TUI / Headless / Daemon / WebUI、Provider、工具、会话、安全边界与架构设计。</p>
+  <h1 id="home-title">OpenTMD 文档</h1>
+  <p>从安装、日常使用到架构与贡献，按任务组织的 OpenTMD 文档。共 ${pageCount} 篇页面，支持全文搜索与深浅色主题。</p>
   <div class="home-actions">
-    <a class="home-btn primary" href="./installation.html">快速开始</a>
-    <a class="home-btn" href="./overview.html">架构概览</a>
-    <button class="home-btn" type="button" data-open-search>搜索文档 Ctrl K</button>
+    <a class="home-btn primary" href="./quickstart.html">快速上手</a>
+    <a class="home-btn" href="./installation.html">安装指南</a>
+    <a class="home-btn" href="./commands.html">命令参考</a>
     <a class="home-btn" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+  <button class="home-search" type="button" data-open-search>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span>搜索 ${pageCount} 篇文档…</span><span class="kbd">Ctrl K</span>
+  </button>
+  <div class="home-meta">
+    <span>Go 单二进制</span><span>任意 OpenAI 兼容模型</span><span>TUI / Headless / Daemon / WebUI</span>
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="home-start">
+  <div class="home-section-head">
+    <div><div class="home-kicker">START</div><h2 id="home-start">三步开始</h2><p>安装、配置模型，然后在项目里启动。</p></div>
+    <a class="home-more" href="./quickstart.html">完整快速上手 →</a>
+  </div>
+  <div class="home-steps">${steps}</div>
+</section>
+
+<section class="home-section" aria-labelledby="home-paths">
+  <div class="home-section-head">
+    <div><div class="home-kicker">PATHS</div><h2 id="home-paths">按目标浏览</h2><p>不知道从哪开始？按你的目标选择。</p></div>
+  </div>
+  <div class="home-paths">${paths}</div>
+</section>
+
+<section class="home-section" aria-labelledby="home-browse">
+  <div class="home-section-head">
+    <div><div class="home-kicker">BROWSE</div><h2 id="home-browse">全部文档</h2><p>按主题分组；侧边栏可查看完整目录。</p></div>
+  </div>
+  <div class="home-groups">${groups}</div>
+</section>
+
+<section class="home-section home-community" aria-labelledby="home-community">
+  <div class="home-section-head">
+    <div><div class="home-kicker">COMMUNITY</div><h2 id="home-community">参与与支持</h2><p>问题、贡献、更新与设计规范。</p></div>
+  </div>
+  <div class="home-community-links">
+    <a href="${DOCS_REPO_URL}/blob/${DOCS_BRANCH}/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">贡献指南</a>
+    <a href="${DOCS_REPO_URL}/blob/${DOCS_BRANCH}/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">行为准则</a>
+    <a href="${DOCS_REPO_URL}/blob/${DOCS_BRANCH}/SECURITY.md" target="_blank" rel="noopener noreferrer">安全政策</a>
+    <a href="${DOCS_REPO_URL}/blob/${DOCS_BRANCH}/CHANGELOG.md" target="_blank" rel="noopener noreferrer">更新日志</a>
+    <a href="./design-system.html">视觉设计规范</a>
+    <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.npmjs.com/package/@opentmd/cli" target="_blank" rel="noopener noreferrer">npm</a>
   </div>
 </section>`;
 }
@@ -318,9 +459,22 @@ function renderPage({ item, body, headings, description, updated, readingMinutes
   const toc = renderToc(headings);
   const editUrl = `${DOCS_REPO_URL}/edit/${DOCS_BRANCH}/${item.src}`;
   const issueUrl = `${DOCS_REPO_URL}/issues/new?title=${encodeURIComponent(`[docs] ${title}`)}`;
-  const articleBody = isHome ? body.replace(/<h1[^>]*>[\s\S]*?<\/h1>/, '') : body;
-  const homeHero = isHome ? renderHomeHero() : '';
+  const articleBody = body;
   const pageTitle = isHome ? `${SITE_NAME} 文档` : `${title} · ${SITE_NAME} 文档`;
+  const meta = isHome
+    ? ''
+    : `<div class="doc-meta">
+      <span>${escapeHtml(item.group)}</span>
+      ${updated ? `<span>更新于 <time datetime="${escapeAttr(updated)}">${escapeHtml(updated)}</time></span>` : ''}
+      <span>约 ${readingMinutes} 分钟阅读</span>
+    </div>`;
+  const actions = isHome
+    ? ''
+    : `<div class="page-actions">
+      <a href="${editUrl}" target="_blank" rel="noopener noreferrer">编辑此页 ↗</a>
+      <a href="${issueUrl}" target="_blank" rel="noopener noreferrer">报告问题 ↗</a>
+    </div>`;
+  const prevNext = isHome ? '' : renderPrevNext(item);
   return `<!doctype html>
 <html lang="${LANG}">
 <head>
@@ -388,18 +542,10 @@ function renderPage({ item, body, headings, description, updated, readingMinutes
   </aside>
   <main class="dmain" id="doc-main">
     ${renderBreadcrumb(item)}
-    <div class="doc-meta">
-      <span>${escapeHtml(isHome ? '文档' : item.group)}</span>
-      ${updated ? `<span>更新于 <time datetime="${escapeAttr(updated)}">${escapeHtml(updated)}</time></span>` : ''}
-      <span>约 ${readingMinutes} 分钟阅读</span>
-    </div>
-    ${homeHero}
+    ${meta}
     <article class="prose-docs">${articleBody}</article>
-    <div class="page-actions">
-      <a href="${editUrl}" target="_blank" rel="noopener noreferrer">编辑此页 ↗</a>
-      <a href="${issueUrl}" target="_blank" rel="noopener noreferrer">报告问题 ↗</a>
-    </div>
-    ${renderPrevNext(item)}
+    ${actions}
+    ${prevNext}
   </main>
   ${toc ? `<aside class="dtoc" aria-label="本页目录">${toc}</aside>` : ''}
 </div>
@@ -670,7 +816,11 @@ await buildSecurityTxt();
 for (const item of ITEMS) {
   const abs = path.join(DOCS_ROOT, item.src);
   const md = await fs.readFile(abs, 'utf8');
-  const { html, headings } = mdToHtml(md, item.src);
+  let { html, headings } = mdToHtml(md, item.src);
+  if (item.slug === 'index') {
+    html = renderDocsHome();
+    headings = [];
+  }
   const text = plainText(html);
   const updated = gitLastUpdated(item.src) || (await fileDate(abs));
   const readingMinutes = Math.max(1, Math.round(text.length / 400));
