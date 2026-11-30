@@ -233,6 +233,10 @@ Agent 自动循环调用工具直至任务完成。完整列表见 [工具系统
 
 详见 [架构 — 持久记忆](../architecture/memory.md)。
 
+## 项目指令初始化
+
+在新项目中运行 `opentmd init`（TUI 内 `/init`）扫描仓库并生成 `OPENTMD.md` 草稿，包含技术栈、构建/测试命令与目录结构。已存在 `OPENTMD.md` / `CLAUDE.md` / `.atomcode.md` 时会拒绝，`--force` 仅覆盖 `OPENTMD.md`。生成后请人工校对。
+
 ## 对话压缩
 
 长会话中上下文过大时：
@@ -242,7 +246,7 @@ Agent 自动循环调用工具直至任务完成。完整列表见 [工具系统
 /compact auth 模块    # 聚焦某主题的摘要
 ```
 
-保留最近 6 条消息，旧消息合并为 `[Previous conversation summary]` 注入会话。详见 [架构 — 对话压缩](../architecture/compaction.md)。
+保留最近 6 条消息，旧消息合并为 `[Previous conversation summary]` 注入会话。会话接近模型上下文窗口（默认 85%）时会在回合开始前自动压缩，可用 `agent.auto_compact` / `agent.auto_compact_threshold` 调整。详见 [架构 — 对话压缩](../architecture/compaction.md)。
 
 ## 配置与版本
 

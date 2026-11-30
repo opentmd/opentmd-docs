@@ -104,6 +104,12 @@
           "title": "术语表",
           "src": "reference/glossary.md",
           "description": "Agent、Session、Turn、Tool、MCP、LSP 等术语"
+        },
+        {
+          "slug": "competitive-gap",
+          "title": "竞品对标",
+          "src": "reference/competitive-gap.md",
+          "description": "与 Claude Code、Cursor、Copilot、AtomCode 的差距与需求优先级"
         }
       ],
       "description": "命令、环境变量与术语速查"

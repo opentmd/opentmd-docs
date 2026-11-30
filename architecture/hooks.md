@@ -10,6 +10,10 @@
 | `PostToolUse` | 工具执行后 — fire-and-forget |
 | `UserPromptSubmit` | 用户消息提交 — 可修改或阻止 |
 | `SessionStart` | 会话启动（已识别；当前运行时尚未触发，保留给宿主接线） |
+| `Stop` | 主 agent 回合即将结束 — 可阻断并让 agent 再继续一轮 |
+| `SubagentStop` | 子 agent（`task`）即将返回 — 语义同 `Stop` |
+| `PreCompact` | 压缩（手动 / 自动）前 — 可通过 `additionalContext` 追加摘要重点 |
+| `Notification` | 审批请求等通知 — 仅通知，不可阻断 |
 
 ## 配置
 
@@ -60,6 +64,14 @@ stdin 同时写入 Claude Code 兼容载荷：
 
 PostToolUse 额外带 `tool_response`；UserPromptSubmit 带 `prompt`。
 
+新增事件的载荷字段：
+
+| 事件 | 额外字段 |
+|------|------|
+| `Stop` / `SubagentStop` | `stop_hook_active`（本回合已因 hook 续跑过）、`last_assistant_message` |
+| `PreCompact` | `trigger`（`manual` / `auto`）、`custom_instructions`（`/compact` 的 focus） |
+| `Notification` | `message`、`notification_type`（审批请求为 `permission_prompt`；`matcher` 匹配该类型） |
+
 ## 输出格式
 
 stdout **最后一行** JSON 被解析，支持 CC 协议：
@@ -82,11 +94,13 @@ stdout **最后一行** JSON 被解析，支持 CC 协议：
 
 - PreToolUse 顺序执行，`deny` 立即短路；`ask` 交给审批 UI（即使内置分类为自动允许）；最后一个 `updatedInput` / `modify` 生效
 - UserPromptSubmit 可改写 prompt、追加 `additionalContext` 或阻止
+- `Stop` / `SubagentStop`：退出码 2 或输出 `{"decision":"block","reason":"…"}` 时，`reason` 作为新的用户消息让 agent 继续一轮；**同一回合最多续跑一次**（再次触发时 `stop_hook_active=true`，阻断被忽略），避免死循环
+- `PreCompact`：`hookSpecificOutput.additionalContext` 并入摘要 focus；`Notification` 输出被忽略
 - 退出码 2 视为阻止，原因取首行；若输出为空或包含 `can't open file` / `command not found`，视为坏 hook 不阻止
 - 其他非零退出码或无法解析的输出会被忽略，不会卡住回合
 
 ## 实现
 
-- `internal/hook/hook.go` — Executor、Load、RunPre、RunPost、RunUserPrompt、CC 载荷/决策解析
+- `internal/hook/hook.go` — Executor、Load、RunPre、RunPost、RunUserPrompt、RunStop、RunPreCompact、RunNotification、CC 载荷/决策解析
 - `internal/tool/middleware.go` — 在中间件链中调用 Pre/Post hooks；`ask` 通过 context 强制进入审批
-- `internal/agent/agent.go` — `UserPromptSubmit` hook
+- `internal/agent/agent.go` — `UserPromptSubmit`、`Stop` hook；`internal/agent/subagent.go` — `SubagentStop`；`internal/agent/compact.go` — `PreCompact`

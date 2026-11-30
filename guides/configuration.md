@@ -61,6 +61,8 @@ language = ""           # "" 跟随用户 | "zh" | "en"
 [agent]
 max_iterations = 0          # 0 = 不限制
 repeat_stop_rounds = 6      # 相同工具调用重复多少次后循环守卫强制停止
+auto_compact = true         # 接近上下文窗口时自动压缩
+auto_compact_threshold = 0.85
 
 [permissions]
 allow = ["bash(git status*)", "write_file(docs/*)"]
@@ -149,6 +151,8 @@ opentmd login --oauth             # OAuth（即将上线）
 | `tui.language` | 回复语言提示，空 = 跟随用户；由 `/language` 写入 | 空 |
 | `agent.max_iterations` | 单回合最大推理轮次；`0` = 不限制 | 0 |
 | `agent.repeat_stop_rounds` | 相同工具调用重复多少次后循环守卫强制停止 | 6 |
+| `agent.auto_compact` | 回合开始前会话达到模型窗口阈值时自动 `/compact` | true |
+| `agent.auto_compact_threshold` | 自动压缩触发占比，取值 (0, 1]，非法值回落默认 | 0.85 |
 | `quality.commands` | `/quality` 依次运行的检查命令，首个失败即停止；空则按 go.mod / Cargo.toml / package.json 自动检测 | 空 |
 | `permissions.allow` | 免审批规则，如 `["bash(git status*)", "write_file(docs/*)"]` | 空 |
 | `permissions.deny` | 直接拒绝规则（优先于 allow），如 `["bash(rm -rf *)", "write_file(*.env)"]` | 空 |

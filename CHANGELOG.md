@@ -10,6 +10,8 @@ CLI 的版本变更不在此文件记录，请查看
 
 ### Added
 
+- 同步 CLI 新能力：`opentmd init` / `/init`、bash 凭据外泄闸、自动压缩（`agent.auto_compact*`）、Hooks 新事件（`Stop` / `SubagentStop` / `PreCompact` / `Notification`），涉及 commands、configuration、usage、quickstart、permission、hooks、compaction、config、agent 页面。
+- 新增 `reference/competitive-gap.md`：竞品对标摘要与需求优先级，登记到站点导航。
 - 新增快速上手、升级、常用工作流、故障排查、FAQ、环境变量、术语表与贡献概览页面。
 - 专业设计系统：设计令牌、系统/浅色/深色三态主题、统一排版与布局、
   GitHub alert 提示框样式，以及 `contributing/design-system.md` 视觉规范。

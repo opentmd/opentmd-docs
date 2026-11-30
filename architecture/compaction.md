@@ -11,6 +11,20 @@ TUI 斜杠命令：
 /compact LSP 集成     # 聚焦某主题的摘要
 ```
 
+## 自动压缩
+
+每个回合开始前，若会话估算 token 达到**已知模型上下文窗口**的阈值，自动执行一次压缩，并通过状态行提示。
+
+```toml
+[agent]
+auto_compact = true              # 默认开启
+auto_compact_threshold = 0.85    # (0, 1]，非法值回落到 0.85
+```
+
+- 未知模型窗口不触发
+- 失败或无收益不影响回合，且历史再增长 6 条消息前不重试
+- `PreCompact` hook 以 `trigger=auto` 触发（手动 `/compact` 为 `manual`）
+
 ## 行为
 
 1. 会话至少 **8 条消息**才触发压缩
@@ -29,7 +43,7 @@ LLM 摘要失败时回退为机械拼接摘要。
 | 文件 | 说明 |
 |------|------|
 | `internal/compaction/compaction.go` | PlanSession / Summarize / ApplyPlan |
-| `internal/agent/compact.go` | `Agent.Compact()` |
+| `internal/agent/compact.go` | `Agent.Compact()`、`maybeAutoCompact()`、`PreCompact` hook |
 | `internal/session/session.go` | `ReplaceMessages()` 追加 `replace` 事件（不改写历史） |
 
 ## 与 AtomCode 的差异

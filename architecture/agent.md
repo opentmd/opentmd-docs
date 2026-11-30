@@ -65,6 +65,8 @@ runLoop:
 | `blocked` | `UserPromptSubmit` hook 拒绝输入 |
 | `session_error` | 回复无法写入会话 |
 
+`Stop` hook 可在模型给出最终回复后阻断并续跑一轮（同回合一次）；回合开始前还会按 `agent.auto_compact` 尝试自动压缩，详见 [Hooks](hooks.md)、[对话压缩](compaction.md)。
+
 daemon 的 `done` SSE 事件携带 `stop_reason`；TUI 用同一结果更新界面。
 
 ## 只读工具并行执行（`tool_exec.go`）

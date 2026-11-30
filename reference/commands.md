@@ -64,6 +64,17 @@ opentmd telemetry upload --endpoint https://example.com/ingest
 
 事件在序列化前脱敏（丢弃 prompt/content/path/token 等字段），队列在 `~/.opentmd/telemetry/queue/*.ndjson`；未配置 endpoint 时永不上传。
 
+### `opentmd init`
+
+扫描当前仓库（技术栈、构建/测试命令、目录结构、`scripts/*.sh`），生成 `OPENTMD.md` 项目指令草稿。
+
+```bash
+opentmd init            # 已存在 OPENTMD.md / CLAUDE.md / .atomcode.md 时拒绝
+opentmd init --force    # 仅覆盖 OPENTMD.md，不会覆盖 CLAUDE.md 等其他指令文件
+```
+
+TUI 内等价命令为 `/init`。
+
 ### `opentmd upgrade`
 
 自动升级到最新 GitHub Release（别名 `update`）：下载当前 OS/架构的资产，校验 sha256 后原地替换二进制。
@@ -161,11 +172,12 @@ SSE 事件：`session` · `text` · `tool_start` · `lsp_connect` · `permission
 | `/rename` `/fork` | 重命名 / 分叉当前会话 |
 | `/undo` `/rewind [n]` | 撤销上一轮文件修改 / 回退最近 n 轮（对话 + 文件） |
 | `/quality` `/quality status` | 运行项目质量检查（默认 Go: build+vet；可在 `[quality] commands` 配置），失败显示输出尾部 |
-| `/hooks` | 列出已加载的 Hooks |
+| `/hooks` | 列出已加载的 Hooks（含 Stop / SubagentStop / PreCompact / Notification） |
 | `/context` | 上下文窗口占用估算（占比 ≥70% 提示 `/compact`） |
 | `/output` `/copy output` | 显示 / 复制最近一次 shell 或工具的完整输出 |
 | `/new` `/usage` `/q` | atomcode 风格别名：`/session` `/cost` `/quit` |
-| `/compact [focus]` | LLM 摘要压缩旧对话 |
+| `/compact [focus]` | LLM 摘要压缩旧对话（接近窗口时也会自动触发，见 `agent.auto_compact`） |
+| `/init` | 生成 `OPENTMD.md` 草稿（不覆盖已有指令文件） |
 | `/diff [staged\|ref]` | 查看 git 改动（默认相对 HEAD；`ref` 为 `ref...HEAD`） |
 | `/review [staged\|ref]` | 将改动交给模型做只读代码审查 |
 | `/goal <text>` | 设定目标，自主多轮执行，模型输出 `[GOAL_ACHIEVED]` 或达 30 轮后结束；`/goal` 查看，`/goal clear` 停止 |

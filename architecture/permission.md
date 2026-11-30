@@ -47,6 +47,16 @@ mcp__* 且 annotations.readOnlyHint=true
 `> /dev/sd`, `shutdown`, `reboot`, `curl | sh`, `wget | sh`,
 `git push --force/-f`, `git reset --hard`, `drop table`, `drop database`
 
+### 凭据外泄闸
+
+同一条 bash 命令（含管道、`&&`、`;`、`bash -c` 内容）**同时**出现「凭据来源」与「网络汇点」时，升级为
+`RequireApprovalAlways`，会话授权不可绕过：
+
+- 凭据来源：`~/.ssh`、`~/.aws`、`~/.gnupg`、`~/.kube` 等、`.env`（`.env.example` 等模板除外）、`id_rsa` 等、`$*TOKEN/SECRET/PASSWORD/API_KEY*`、`env` / `printenv`
+- 网络汇点：`curl` / `wget` / `nc` / `scp` / `ssh` / `rsync` 等、`git push`、`/dev/tcp`、python `requests` 等
+
+单独的 `cat .env` 或 `curl https://…` 保持原有分类。该检查为词法启发式，尽力而为，不是 shell 解析器。
+
 ## 审批会话流
 
 ```text
@@ -105,6 +115,7 @@ opentmd -y -p "运行测试"     # Headless，无任何提示
 ## 实现
 
 - `internal/permission/permission.go` — Store、Classify、Check、决策枚举
+- `internal/permission/exfil.go` — 凭据外泄闸（来源 + 汇点组合检测）
 - `internal/tool/middleware.go` — 权限/审批中间件与 approval id
 - `internal/tool/runtime.go` — plan / MCP read-only 判定
 

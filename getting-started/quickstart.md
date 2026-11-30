@@ -43,6 +43,8 @@ opentmd --version
 opentmd login
 ```
 
+进入项目后可运行 `opentmd init` 生成 `OPENTMD.md` 项目指令草稿。
+
 内置 Provider 预设：
 
 | Provider | 默认模型 | API Key 环境变量 |

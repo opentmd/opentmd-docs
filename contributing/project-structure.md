@@ -75,6 +75,8 @@ opentmd/
 ├── docs/                     # 内部资料（PRD / roadmap / AtomCode 解读）
 │   ├── prd/                  # 产品需求（历史）
 │   ├── atomcode/             # AtomCode 参考实现
+│   ├── gap/                  # 竞品对标（Claude Code / Cursor / Copilot / AtomCode）与需求清单
+│   ├── tasks/                # 可执行任务拆解（T-001…）
 │   └── roadmap.md            # 任务与进度
 ├── opentmd                   # 仓库内快捷启动脚本
 ├── go.mod
