@@ -12,6 +12,6 @@
     "check": "node build.mjs && test -f dist/zh/index.html && test -f dist/sitemap.xml"
   },
   "devDependencies": {
-    "marked": "^15.0.6"
+    "marked": "^18.4.0"
   }
 }
