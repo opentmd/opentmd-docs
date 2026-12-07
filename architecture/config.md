@@ -36,6 +36,7 @@ language = ""      # "" 跟随用户 | "zh" | "en"
 [agent]
 max_iterations = 0
 repeat_stop_rounds = 6
+max_parallel_subagents = 4
 auto_compact = true           # 接近上下文窗口时自动 /compact
 auto_compact_threshold = 0.85
 
@@ -76,6 +77,7 @@ type Config struct {
     } `toml:"tui"`
     Agent struct {
         MaxIterations    int `toml:"max_iterations"`      // 0 = 不限制
+        MaxParallelSubagents int `toml:"max_parallel_subagents"` // 默认 4
         RepeatStopRounds int `toml:"repeat_stop_rounds"`
         AutoCompact          bool    `toml:"auto_compact"`
         AutoCompactThreshold float64 `toml:"auto_compact_threshold"`

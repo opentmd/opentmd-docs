@@ -204,11 +204,17 @@ TUI **默认选择模式**（不捕获鼠标），可直接右键 / 拖拽选中
 ## 状态栏
 
 ```text
-[⚠ BYPASS]  provider/model · ~/workdir · 1.2k tok   [⠋ 流式输出 | End 回到底部 | Ctrl+Y 复制]
+>> auto │ qwen3.8-27b [xhigh] │ ~/proj [main] │ 85.1K/262K tok (32%) │ cache 80% │ ↑ v0.3.0 available · /upgrade
 ```
 
-- 左侧：provider/model、工作目录、token 用量、auto-run 提示
-- `⚠ BYPASS`（红色）：`--dangerously-skip-permissions` 激活时显示
+实现见 `statusbar.go`（`buildStatusBar`），格式参考 atomcode：
+
+- `>> <mode>`：当前会话模式（plan/ask/edits/auto）；`--dangerously-skip-permissions` 时前面加红色 `⚠ BYPASS`
+- `model [effort]`：模型名与推理强度（未设置推理强度时不显示括号）
+- `cwd [branch]`：工作目录与 git 分支（直接读 `.git/HEAD`，不启动 git 进程）
+- `used/window tok (pct%)`：上一次主循环请求的 prompt 大小 / 模型上下文窗口；≥70% 变黄、≥90% 变红
+- `cache N%`：provider 报告的前缀缓存命中占 prompt 的比例（DeepSeek `prompt_cache_hit_tokens`、OpenAI `prompt_tokens_details.cached_tokens`）；无命中数据时不显示
+- `↑ vX.Y.Z available · /upgrade`：启动时后台检查一次新版本（3 秒超时），仅在行内有余量时显示；`OPENTMD_NO_UPDATE_CHECK=1` 关闭该网络请求；`dev` 构建不检查
 - 右侧（hint 区）：按优先级互斥显示 — 流式输出 > 未到底部 > 可复制提示
 
 ## 启动

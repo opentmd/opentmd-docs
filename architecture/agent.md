@@ -76,6 +76,7 @@ daemon 的 `done` SSE 事件携带 `stop_reason`；TUI 用同一结果更新界�
 - 任一调用是写工具、MCP 工具或需要审批 → 整批退化为原来的串行执行。
 - 并发结果按**原始调用顺序**回填，loop guard / 步数预算在结果回收后按序记账。
 - 单条消息只有一个调用时不做并发。
+- `Registry.SetParallelSafeFunc` 支持按参数判定：`task` 在不指定自定义 agent、或 agent 的 `tools` 全属只读白名单时视为并行安全；含写工具或未知 agent 仍串行。
 
 ## Steer（运行中追加消息）
 
@@ -158,7 +159,9 @@ Agent 暴露 Session 操作接口供 TUI 调用：
 - 子 agent 拥有**全新上下文**（只看到 `prompt`），只能使用只读工具白名单（`read_file` / `grep` / `glob` / `list_directory` / 代码图 / `web_*` / `git_status` / `fetch_output` / `diagnostics`），不能改文件、跑 shell，也不能再派生子 agent。
 - 工具调用仍走 `Runtime.Execute`（权限、Hook、参数修复照常生效），最多 15 轮；轮数用尽时强制要求基于已有发现给出报告。
 - 只有最终报告回到主上下文；token 用量计入会话 `/cost`。
-- 目前是单层委派（子 agent 不能再派生子 agent）；`task` 一次只跑一个子 agent，需要并行多个 Agent 时用 `/team`。
+- 目前是单层委派（子 agent 不能再派生子 agent）；同一条消息内的多个只读 `task` 会并发执行（`subAgentParallelSafe`），并发数由 `[agent] max_parallel_subagents`（默认 4）经信号量限流；子 agent 共用回合 ctx，取消回合（`/stop`、`/cancel-all`、Ctrl+C）即终止运行中与排队中的子 agent。含写工具的自定义 agent 保持串行以保证审批顺序。
+
+**worktree 隔离**：`task {isolation:"worktree"}` 在临时目录创建 git worktree 与草稿分支 `opentmd-sub-*`，经 `Runtime.Fork(dir)` 派生以该目录为工作区的运行时（共享权限库/审批与 plan 模式，不连接 MCP），子 agent 的写入不会触及主工作区。结束后无改动则移除 worktree 与分支；有改动则保留，并在报告中给出路径、分支与 `git status`，供父级审阅或合并。需要 git 仓库；隔离的 `task` 不参与并发。需要把同一 prompt 分发给多个 Agent 时用 `/team`。
 
 ### 自定义 Agent（`internal/agentdef`）
 

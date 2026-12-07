@@ -6,10 +6,10 @@ OpenTMD 采用 **SemVer 2.0.0** + **Keep a Changelog** + **单一版本源（SSO
 
 | 层 | 位置 | 作用 |
 |----|------|------|
-| 产品版本 | 仓库根 `VERSION` | 发布与门禁的唯一真相 |
+| 产品版本 | 仓库根 `latest.json`（`version` 字段，带 `v`） | 发布与门禁的唯一真相 |
 | 变更记录 | `CHANGELOG.md` | 面向用户的版本说明 |
 | 运行时 | `internal/version` | 二进制注入的 Version/Commit/Date/Channel |
-| Git | annotated tag `v`+VERSION | 触发 Release CI |
+| Git | annotated tag 同 `latest.json` version | 触发 Release CI |
 
 禁止在 `internal/tui`、`internal/daemon` 等处硬编码产品版本号。
 
@@ -46,18 +46,18 @@ OPENTMD_CHANNEL=beta opentmd upgrade
 ./scripts/release.sh bump patch    # 或 minor / major / 0.2.0
 
 # 2. 人工确认 CHANGELOG，提交
-git add VERSION CHANGELOG.md
-git commit -m "release: v$(tr -d '[:space:]' < VERSION)"
+git add latest.json CHANGELOG.md
+git commit -m "release: $(python3 scripts/lib/manifest.py tag)"
 
 # 3. 打 annotated tag（不自动 push）
 ./scripts/release.sh tag
 git push origin HEAD
-git push origin "v$(tr -d '[:space:]' < VERSION)"
+git push origin "$(python3 scripts/lib/manifest.py tag)"
 ```
 
 推送 `v*` tag 后，`.github/workflows/release.yml` 会：
 
-1. 跑自动化测试门禁（test / race / lint / vscode；含 tag↔`VERSION` 校验）
+1. 跑自动化测试门禁（test / race / lint / vscode；含 tag↔`latest.json` 校验）
 2. 交叉编译并注入 `internal/version.*`
 3. 创建 GitHub Release + 发布 npm
 

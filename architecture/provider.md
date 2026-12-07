@@ -42,7 +42,7 @@ type ChatRequest struct {
     Messages        []Message
     Tools           []ToolDefinition
     Stream          bool
-    ReasoningEffort string // low|medium|high
+    ReasoningEffort string // low|medium|high|xhigh|max
     SessionID       string // x-opentmd-session-id（前缀缓存亲和）
 }
 

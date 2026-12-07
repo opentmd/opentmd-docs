@@ -108,6 +108,7 @@ r.Register(llm.ToolDefinition{...}, handler)
 | 搜索 | `grep` `glob` | 正则搜内容 / 按模式找文件 |
 | 搜索 | `ast_grep` | 结构化（AST）搜索：`$NAME` / `$$$ARGS` / `$_` 元变量，可选 `rewrite` 预览改写 |
 | Shell | `bash` `bash_start` `bash_poll` `bash_kill` | 同步执行 / 后台任务三件套 |
+| 调试 | `debug` | DAP 适配器控制：`start` / `request` / `events` / `stop`，需审批，plan 禁用 |
 | Shell | `pwsh` | 显式执行 PowerShell（Unix `pwsh` / Windows `powershell`），仅在依赖 PS 语法时使用 |
 | 版本控制 | `git_status` | 分支、变更文件、diff stat |
 | 输出 | `fetch_output` | 分页读取被外存的大输出 |
@@ -134,7 +135,7 @@ r.Register(llm.ToolDefinition{...}, handler)
 | 级别 | 工具 |
 |---|---|
 | 免审批（只读，多数可并行） | `read_file` `grep` `glob` `list_directory` `ast_grep` `todo_sources` `list_symbols` `read_symbol` `list_skills` `describe_self` `fetch_output` |
-| 需审批（状态变更） | `write_file` `edit_file` `search_replace` `apply_patch` `parallel_edit_files` `import_patch` `bash` `run_shell` `bash_start` `pwsh` `open_file` `schedule_create` `schedule_update` `schedule_delete`、`memory`（`action=add\|forget`） |
+| 需审批（状态变更） | `write_file` `edit_file` `search_replace` `apply_patch` `parallel_edit_files` `import_patch` `bash` `run_shell` `bash_start` `debug`（`start`/`request`）`pwsh` `open_file` `schedule_create` `schedule_update` `schedule_delete`、`memory`（`action=add\|forget`） |
 | 始终审批 | 写工作区外路径、危险 shell 命令 |
 | MCP | `mcp__*` 默认需审批、不并行；声明 `readOnlyHint` 且非 `destructiveHint` 时免审批、plan 模式可调用且可并行 |
 

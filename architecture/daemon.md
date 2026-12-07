@@ -19,6 +19,10 @@ opentmd daemon --port 13456 -C ./my-project
 | `/sessions/new` | POST | 创建新会话 |
 | `/config` | GET | 当前配置摘要 |
 | `/config/reload` | POST | 重载 config.toml |
+| `/config/model` | POST | 切换 provider/model `{provider, model?}`（写入 config.toml） |
+| `/config/effort` | POST | 设置推理强度 `{level}`（空串=默认） |
+| `/config/mode` | POST | 设置权限模式 `{mode}`：`plan`/`ask`/`edits`（不接受 `auto`） |
+| `/usage` | GET | 上下文用量 `?session_id=`：context_window / prompt / cached / last_prompt tokens |
 | `/lsp/status` | GET | LSP 状态（JSON） |
 | `/lsp/reload` | POST | 重启 LSP 客户端 |
 | `/mcp/status` | GET | MCP 服务器状态 |

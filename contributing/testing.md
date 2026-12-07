@@ -66,7 +66,7 @@ Cursor 规则：`.cursor/rules/test-location.mdc`（alwaysApply）。
 | 代码理解 | `graph` / `semantic` / `lsp` | 索引与失效、符号提取、JSON-RPC 帧、粘性失败、gopls 集成 |
 | 环境与安全 | `permission` / `trust` / `quality` / `config` / `project` / `bookmark` / `filehistory` / `frontmatter` | 路径感知规则、allow/deny、信任标记、配置矩阵、项目指令发现 |
 | TUI | `tui` | 斜杠命令分发、剪贴板、历史、markdown 渲染、屏幕/鼠标模式、符号降级 |
-| 服务与分发 | `daemon` / `mcp` / `upgrade` / `updater` / `web` / `webui` / `i18n` / `telemetry` | HTTP 路由、SSE、MCP 生命周期、升级清单与校验、SSRF 防护、内嵌工作台、zh/en 文案穷尽检查、遥测脱敏与上传语义 |
+| 服务与分发 | `daemon` / `mcp` / `upgrade` / `web` / `webui` / `i18n` / `telemetry` | HTTP 路由、SSE、MCP 生命周期、升级清单与校验、SSRF 防护、内嵌工作台、zh/en 文案穷尽检查、遥测脱敏与上传语义 |
 
 `go test ./...` 末尾的 `[no test files]` 属于纯胶水包（`cmd/opentmd`、`internal/cliname`、
 `internal/pathutil`、`internal/pricing`、`internal/setup`、`internal/grep`、`internal/glob`、

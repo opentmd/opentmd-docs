@@ -75,6 +75,13 @@ opentmd init --force    # 仅覆盖 OPENTMD.md，不会覆盖 CLAUDE.md 等其�
 
 TUI 内等价命令为 `/init`。
 
+### `opentmd version`
+
+```bash
+opentmd version          # 0.2.0+abc1234 (2026-12-02 11:03:00+08:00)，按系统时区、RFC 3339
+opentmd version --json   # {"version","commit","date"(UTC, RFC 3339),"channel"}
+```
+
 ### `opentmd upgrade`
 
 自动升级到最新 GitHub Release（别名 `update`）：下载当前 OS/架构的资产，校验 sha256 后原地替换二进制。
@@ -99,13 +106,18 @@ opentmd mcp list
 opentmd mcp show
 opentmd mcp add myserver --command npx --args @modelcontextprotocol/server-filesystem,/path
 opentmd mcp add myserver --command npx --global=false   # 写入项目级 .mcp.json
+opentmd mcp login internal-docs   # 远程服务器（url + auth.type = oauth）授权
+opentmd mcp logout internal-docs  # 删除本地令牌
 ```
 
 | 子命令 | 选项 | 说明 |
 |--------|------|------|
-| `list` | — | 列出已配置服务器 |
+| `list` | — | 列出已配置服务器（远程显示 `url` 与 `auth`） |
 | `show` | `--global`（默认 `true`） | 打印原始 `mcp.json` |
 | `add <name>` | `--command`、`--args`、`--global`（默认 `true`） | 新增或更新（同名覆盖） |
+| `approve [name...]` | `--all` | 批准项目级服务器；定义（含授权类型与 scopes）变化后需重新批准 |
+| `login <name>` | — | OAuth 授权（Authorization Code + PKCE），打印地址并等待 `127.0.0.1` 回调 |
+| `logout <name>` | — | 删除 `<data-root>/mcp/tokens/<name>.json` |
 
 `--global=false` 时写入项目级配置：若已存在 `.opentmd/mcp.json` 则写该文件，否则写 `.mcp.json`（后者常被提交到仓库，便于团队共享）。
 
@@ -144,6 +156,10 @@ opentmd daemon --port 13456 -C ./my-project
 | `/sessions/new` | POST | 创建新 session |
 | `/config` | GET | 当前配置摘要 |
 | `/config/reload` | POST | 重载 config.toml |
+| `/config/model` | POST | 切换 provider/model `{provider, model?}`（写入 config.toml） |
+| `/config/effort` | POST | 设置推理强度 `{level}`（空串=默认） |
+| `/config/mode` | POST | 设置权限模式 `{mode}`：`plan`/`ask`/`edits`（不接受 `auto`） |
+| `/usage` | GET | 上下文用量 `?session_id=`：context_window / prompt / cached / last_prompt tokens |
 | `/lsp/status` | GET | LSP 状态（JSON） |
 | `/lsp/reload` | POST | 重启 LSP 客户端 |
 | `/mcp/status` | GET | MCP 服务器状态 |
@@ -168,7 +184,7 @@ SSE 事件：`session` · `text` · `tool_start` · `lsp_connect` · `permission
 | `/clear` `/exit` `/quit` | 清屏（保留上下文）/ 退出（`/q` 为别名） |
 | `/remember` `/forget` `/memory` | 持久记忆 |
 | `/tools` `/todo` `/stop` | 工具列表 / 任务清单 / 停止 `/goal` `/loop` |
-| `/effort` `/think` | 设置推理强度（`reasoning_effort`），`off` 恢复默认 |
+| `/effort` `/think` | 设置推理强度（`low\|medium\|high\|xhigh\|max`），`off` 恢复默认；无参打开选择器并持久化到 `default.reasoning_effort`。`/model` 选定 provider 后也会接着选择推理强度 |
 | `/rename` `/fork` | 重命名 / 分叉当前会话 |
 | `/undo` `/rewind [n]` | 撤销上一轮文件修改 / 回退最近 n 轮（对话 + 文件） |
 | `/quality` `/quality status` | 运行项目质量检查（默认 Go: build+vet；可在 `[quality] commands` 配置），失败显示输出尾部 |

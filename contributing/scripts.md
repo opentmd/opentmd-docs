@@ -17,7 +17,7 @@ cd opentmd
 | `uninstall.sh` | 分组卸载（二进制 / credentials / 状态） | ✅ 终端用户 |
 | `build.sh` | 构建、测试、vet、交叉编译发布包 | 开发者 |
 | `check-test-layout.sh` | 强制测试实体仅在 `tests/`（包目录只允许符号链接） | 开发者 / CI |
-| `check-version.sh` | 企业级版本门禁（VERSION ↔ CHANGELOG ↔ tag） | 开发者 / CI |
+| `check-version.sh` | 企业级版本门禁（latest.json ↔ CHANGELOG ↔ tag） | 开发者 / CI |
 | `release.sh` | bump / tag / check 版本发布辅助 | 开发者 |
 | `sync-to-tdc.sh` | 将本仓库（排除 `.git`）镜像同步到 `~/Desktop/TDC/opentmd` | 开发者 |
 | `check-docs-links.sh` | 校验本仓库内部文档相对链接可达；对外文档与站点导航由 `opentmd-docs` 仓库检查 | 开发者 / CI |

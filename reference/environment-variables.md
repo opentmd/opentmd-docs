@@ -12,6 +12,21 @@
 | Claude（经 OpenRouter） | `OPENROUTER_API_KEY`、`ANTHROPIC_API_KEY` |
 | 智谱 GLM | `GLM_API_KEY`、`ZHIPU_API_KEY` |
 | 通义 Qwen | `DASHSCOPE_API_KEY`、`QWEN_API_KEY` |
+| Anthropic | `ANTHROPIC_API_KEY` |
+| Google Gemini | `GEMINI_API_KEY`、`GOOGLE_API_KEY` |
+| xAI Grok | `XAI_API_KEY` |
+| Mistral | `MISTRAL_API_KEY` |
+| Groq | `GROQ_API_KEY` |
+| Together AI | `TOGETHER_API_KEY` |
+| Fireworks AI | `FIREWORKS_API_KEY` |
+| 月之暗面 Kimi | `MOONSHOT_API_KEY`、`KIMI_API_KEY` |
+| 字节豆包（火山方舟） | `ARK_API_KEY`、`VOLC_API_KEY` |
+| 腾讯混元 | `HUNYUAN_API_KEY` |
+| 百度千帆 | `QIANFAN_API_KEY` |
+| MiniMax | `MINIMAX_API_KEY` |
+| 阶跃星辰 | `STEPFUN_API_KEY` |
+| 硅基流动 | `SILICONFLOW_API_KEY` |
+| 零一万物 | `YI_API_KEY`、`LINGYI_API_KEY` |
 | OpenRouter | `OPENROUTER_API_KEY` |
 
 ```bash

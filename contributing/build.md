@@ -28,7 +28,7 @@
 | `--cover[=FILE]` | 收集覆盖率，默认 `coverage.out`（隐含 `--test`） |
 | `--vet` | 构建前运行 `go vet ./...` |
 | `--tidy` | 构建前运行 `go mod tidy`（会修改 `go.mod`/`go.sum`，默认**不**执行） |
-| `-e, --vscode` | 编译 `extensions/vscode-opentmd` |
+| `-e, --vscode` | 编译 `extensions/vscode` |
 | `--docs` | 构建 `docs/site` 静态站点 → `docs/site/dist/` |
 | `-r, --release` | 交叉编译发布包 → `dist/`（见下） |
 | `-a, --all` | `--vet` + `--test` + CLI + `--vscode` + `--docs` |

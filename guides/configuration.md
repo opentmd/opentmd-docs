@@ -25,6 +25,7 @@ Provider API Key 是例外：`config.toml` 中已有值优先，`DEEPSEEK_API_KE
 [default]
 provider = "deepseek"
 model = "deepseek-chat"
+# reasoning_effort = "high"   # 可选：low|medium|high|xhigh|max，留空由服务端决定
 
 [providers.deepseek]
 base_url = "https://api.deepseek.com"
@@ -61,6 +62,7 @@ language = ""           # "" 跟随用户 | "zh" | "en"
 [agent]
 max_iterations = 0          # 0 = 不限制
 repeat_stop_rounds = 6      # 相同工具调用重复多少次后循环守卫强制停止
+max_parallel_subagents = 4  # 同回合并发的只读子 agent 上限
 auto_compact = true         # 接近上下文窗口时自动压缩
 auto_compact_threshold = 0.85
 
@@ -145,12 +147,17 @@ opentmd login --oauth             # OAuth（即将上线）
 | `default.model` | 默认模型 | deepseek-chat |
 | `providers.<name>.base_url` | Provider 端点（OpenAI 兼容） | 见预设 |
 | `providers.<name>.api_key` | Provider API Key；配置文件优先，环境变量仅补位且不回写 | 空 |
+| `providers.<name>.models` | 该 Provider 可在 `/model` 切换的模型列表 | 空 |
+| `providers.<name>.api_type` | 协议：`openai`（默认）或 `anthropic` | 按预设 |
+| `providers.<name>.headers` | 自定义网关额外请求头（不能覆盖 `Authorization`/`Content-Type`） | 空 |
+| `providers.<name>.context_window` | 覆盖按模型名推断的上下文窗口（tokens），0=自动 | 0 |
 | `session.persist` | 会话持久化 | true |
 | `tui.theme` | 界面主题（`dark` / `light`） | dark |
 | `tui.stream` | 流式输出 | true |
 | `tui.language` | 回复语言提示，空 = 跟随用户；由 `/language` 写入 | 空 |
 | `agent.max_iterations` | 单回合最大推理轮次；`0` = 不限制 | 0 |
 | `agent.repeat_stop_rounds` | 相同工具调用重复多少次后循环守卫强制停止 | 6 |
+| `agent.max_parallel_subagents` | 同一回合内并发运行的子 agent（`task`）上限 | 4 |
 | `agent.auto_compact` | 回合开始前会话达到模型窗口阈值时自动 `/compact` | true |
 | `agent.auto_compact_threshold` | 自动压缩触发占比，取值 (0, 1]，非法值回落默认 | 0.85 |
 | `quality.commands` | `/quality` 依次运行的检查命令，首个失败即停止；空则按 go.mod / Cargo.toml / package.json 自动检测 | 空 |
@@ -263,3 +270,25 @@ Hooks 子进程会收到以下变量，Hook 脚本可直接读取：
 - [环境变量](../reference/environment-variables.md)：完整变量与优先级
 - [故障排查](troubleshooting.md#provider-或模型报错)：Provider 与模型错误
 - [权限模型](../architecture/permission.md)：allow / deny 规则的匹配方式
+
+## 接入任意 / 自定义模型
+
+内置预设覆盖 DeepSeek、OpenAI、Anthropic、Gemini、xAI、Mistral、Groq、Together、Fireworks、OpenRouter、通义 Qwen、智谱 GLM、月之暗面 Kimi、豆包、混元、千帆、MiniMax、StepFun、硅基流动、零一万物，以及本地 Ollama / LM Studio / vLLM（均走 OpenAI 兼容协议）。
+
+任何 OpenAI 兼容端点（自建网关、企业代理、Azure 等）都可用自定义名称接入：
+
+```toml
+[default]
+provider = "corp"
+model = "my-model"
+
+[providers.corp]
+base_url = "https://llm.example.com/v1"
+api_key_env = "CORP_LLM_KEY"      # 或 api_key_file / api_key_command
+models = ["my-model", "my-model-mini"]
+context_window = 64000
+[providers.corp.headers]
+X-Tenant = "team-a"
+```
+
+之后 `/model` 即可切换，`opentmd config test` 可探测连通性。`anthropic` 预设使用 Anthropic 原生 Messages API（`api_type = "anthropic"`，含流式与工具调用）；自定义 Provider 也可设置 `api_type = "anthropic"` 接入同协议网关。原生 Anthropic 暂不映射推理强度（扩展思考需跨轮回放 thinking 块）。Bedrock 暂未内置，请经 OpenRouter 或兼容网关接入。

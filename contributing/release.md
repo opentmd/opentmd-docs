@@ -6,7 +6,7 @@
 
 1. **质量门禁**（与 `ci.yml` 对齐；任一失败则中止发布）
    - `test`：Go 1.22 / 1.24 矩阵（`gofmt`、`go build`/`vet`、测试布局、
-     `VERSION`↔tag、文档链接、`go test`）
+     `latest.json`↔tag、文档链接、`go test`）
    - `race`：`go test -race ./...`
    - `lint`：`golangci-lint`
    - `vscode`：扩展 `npm run compile`
@@ -128,8 +128,8 @@ cd opentmd && ./scripts/install.sh
 
 完整企业级策略见 [版本管理](versioning.md)。
 
-- 产品版本 SSOT：仓库根 `VERSION`（无前缀 `v`）
-- Git tag：`v` + VERSION；CI 强制 tag 与 `VERSION` 一致
+- 产品版本 SSOT：仓库根 `latest.json` 的 `version`（形如 `v0.2.0`）
+- Git tag 与 `latest.json` 的 `version` 相同；CI 强制一致；`--release` 构建会把各平台 sha256/size 写回 `binaries`
 - CLI `--version` 由 `-ldflags` 注入 `internal/version.{Version,Commit,Date,Channel}`
 - npm 包版本与 GitHub Release tag 对齐（发布脚本自动去掉 `v`）
 - 本地可用 `./scripts/release.sh bump|tag|check` 管理版本

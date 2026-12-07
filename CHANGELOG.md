@@ -10,6 +10,19 @@ CLI 的版本变更不在此文件记录，请查看
 
 ### Added
 
+- 版本 SSOT 由 `VERSION` 改为仓库根 `latest.json`（`version`/`commit`/`released_at`/`binaries`，格式对齐 AtomCode）；`--release` 构建写回各平台 sha256/size。
+
+- 同步新增 15 个国内外模型预设、自定义 Provider 的 `headers` / `context_window` 字段及「接入任意模型」指南；新增原生 Anthropic 适配与 `api_type`。
+- 同步 daemon 新端点 `/config/model|effort|mode`、`/usage`，`/config` 摘要新增 effort/mode/models/context_window；VS Code 扩展路径更正为 `extensions/vscode`。
+- 同步状态栏新格式（模式 │ 模型 [强度] │ 目录 [分支] │ 上下文用量 │ cache │ 更新提示）与 `OPENTMD_NO_UPDATE_CHECK`。
+- 同步状态栏显示推理强度 `[level]`。
+- 同步 `opentmd version [--json]` 与构建时间 RFC 3339 本地时区显示。
+- 同步选模型时设置推理强度：`/effort` 增加 `xhigh`/`max` 与选择器，新增配置 `default.reasoning_effort`。
+- 同步 headless 审批失败关闭：`-p` 未加 `-y` 时拒绝需审批工具（permission、usage 页面）。
+- 移除未接线的 `internal/updater`，升级仅保留 `internal/upgrade`，同步 overview、project-structure、testing 页面。
+- 同步 `task isolation=worktree`（T-101）：agent 页面补充 worktree 隔离语义。
+- 同步 `debug` 工具（T-206，DAP 接线）：dap、tools、permission 页面由「未接线」改为已接线说明。
+- 同步并行子 agent（T-102）：`agent.max_parallel_subagents` 配置项、`task` 并发与统一取消说明（configuration、config、agent 页面）。
 - 同步 CLI 新能力：`opentmd init` / `/init`、bash 凭据外泄闸、自动压缩（`agent.auto_compact*`）、Hooks 新事件（`Stop` / `SubagentStop` / `PreCompact` / `Notification`），涉及 commands、configuration、usage、quickstart、permission、hooks、compaction、config、agent 页面。
 - 新增 `reference/competitive-gap.md`：竞品对标摘要与需求优先级，登记到站点导航。
 - 新增快速上手、升级、常用工作流、故障排查、FAQ、环境变量、术语表与贡献概览页面。

@@ -54,7 +54,6 @@ opentmd/
 │   ├── tool/                 # 工具注册、执行、外存与补丁
 │   ├── trust/                # 目录信任状态
 │   ├── tui/                  # Bubble Tea TUI
-│   ├── updater/              # 升级检查（/upgrade）
 │   ├── upgrade/              # 二进制下载与替换
 │   ├── web/                  # web_search / web_fetch
 │   ├── webui/                # daemon 内嵌浏览器工作台（SSE 聊天 + 审批弹窗）
@@ -69,7 +68,7 @@ opentmd/
 ├── .atomcode/                # AtomCode skills/agents/rules/memory
 ├── .github/                  # Copilot instructions/prompts/skills/agents + workflows
 ├── packages/npm/             # npm 分发（@opentmd/cli）
-├── extensions/vscode-opentmd/ # VS Code 扩展
+├── extensions/vscode/ # VS Code 扩展
 ├── docker/                   # Docker 镜像
 ├── scripts/                  # install / build / deploy / uninstall
 ├── docs/                     # 内部资料（PRD / roadmap / AtomCode 解读）

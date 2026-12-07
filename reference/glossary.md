@@ -76,7 +76,7 @@
 |------|------|
 | **Golden 测试** | 用固定快照校验线格式或界面输出 |
 | **Channel / 通道** | 发布通道：`stable`、`beta`、`nightly` |
-| **VERSION** | CLI 仓库根目录的版本唯一来源 |
+| **latest.json** | CLI 仓库根目录的版本唯一来源与发布清单（`version`、`commit`、`released_at`、`binaries`） |
 | **Release** | GitHub Release 中的预编译二进制与校验文件 |
 | **Docs-as-code** | 文档与代码一起评审、校验与发布 |
 | **llms.txt** | 面向大模型的文档索引，站点构建时生成 |

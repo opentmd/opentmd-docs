@@ -184,6 +184,8 @@ TUI 弹出「Agent 提问」模态框：
 
 #### 自动批准模式（跳过所有权限提示）
 
+> Headless（`-p`）没有审批界面，**未加 `-y` 时需要审批的工具会被拒绝**；只读工具与 `permissions.allow` 命中的调用不受影响。
+
 ```bash
 opentmd -y                        # TUI 交互模式，所有工具自动批准
 opentmd -y -p "运行全量测试"          # Headless，无任何提示

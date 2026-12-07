@@ -138,8 +138,8 @@ GET /、/webui → internal/webui 单页工作台（同一 SSE 契约）
 | `internal/schedule` | 定时任务存储与调度（`~/.opentmd/schedule.json`） |
 | `internal/worktree` | git worktree 管理（`/worktree`） |
 | `internal/quality` | 项目质量检查命令执行（`/quality`） |
-| `internal/updater` / `internal/upgrade` | 升级清单检查 / Release 资产下载与原子替换 |
+| `internal/upgrade` | Release 资产下载、sha256 校验与原子替换 |
 | `internal/project` | 项目指令加载，技术栈检测 |
 | `internal/cliname` | CLI 名称工具 |
 | `internal/version` | 构建期注入的版本号（daemon `/health` 等） |
-| `extensions/vscode-opentmd` | VS Code 扩展（daemon HTTP/SSE 前端，见 [IDE 扩展](ide-extensions.md)） |
+| `extensions/vscode` | VS Code 扩展（daemon HTTP/SSE 前端，见 [IDE 扩展](ide-extensions.md)） |

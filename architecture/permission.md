@@ -14,6 +14,7 @@
 read_file, grep, glob, list_directory, ast_grep, todo_sources → AutoApprove（工作区外读仍分级）
 write_file, edit_file, search_replace               → RequireApproval（工作区外 Always）
 bash, run_shell, bash_start, pwsh                   → RequireApproval（危险命令 Always）
+debug (start/request)                               → RequireApproval（适配器命令危险 Always；plan 禁用）
 apply_patch, parallel_edit_files, import_patch      → RequireApproval
 open_file                                           → RequireApproval
 schedule_create / update / delete                   → RequireApproval
@@ -95,6 +96,10 @@ type Request struct {
 ### 执行中间件顺序
 
 `internal/tool/middleware.go`：plan mode → 参数修复/类型纠正 → PreToolUse hooks → 权限/审批 → handler → Post hooks。审批看到的是修复后的实际参数。
+
+## Headless 默认失败关闭
+
+`opentmd -p` / `--prompt-file` 没有审批界面：未加 `-y` 时，需要审批的工具（写文件、`bash`、MCP、`debug` 等）一律**拒绝**（`internal/cli/root.go` `headlessApprovalOptions`），只有 `permissions.allow` 规则命中的才放行；需要自动批准请显式 `-y`。daemon 与 TUI 走各自的审批通道。
 
 ## 跳过所有权限 (--dangerously-skip-permissions)
 
